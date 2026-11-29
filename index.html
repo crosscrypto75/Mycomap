@@ -436,20 +436,37 @@ if(page==='identifier'){
    result.textContent='Chargement du modèle (~3 Mo), puis analyse locale…';
    const model=await window.tflite.loadTFLiteModel('./models/fungi/fungi_int8.tflite?v=20261115-noms');
    if(!files.length)throw Error('Sélectionne au moins une photographie.');
-   const allScores=[],failures=[];
+   const allScores=[],failures=[],comparisons=[];
    for(let k=0;k<files.length;k++){
-    result.textContent='Analyse locale : photo '+(k+1)+' / '+files.length+'…';
-    let input=null,output=null,img=null;
+    result.textContent='Analyse comparative locale : photo '+(k+1)+' / '+files.length+'…';
+    let img=null;
     try{
      img=await createImageBitmap(files[k]);
-     const canvas=document.createElement('canvas');canvas.width=canvas.height=160;
-     const ctx=canvas.getContext('2d',{willReadFrequently:true});const side=Math.min(img.width,img.height);
-     ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,160,160);
-     input=window.tf.tidy(()=>window.tf.browser.fromPixels(canvas).expandDims(0));
-     output=model.predict(input);const tensor=Array.isArray(output)?output[0]:output;
-     allScores.push({number:k+1,scores:Array.from(await tensor.data())});
+     for(const mode of ['crop','fit']){
+      let input=null,output=null;
+      try{
+       const canvas=document.createElement('canvas');canvas.width=canvas.height=160;
+       const ctx=canvas.getContext('2d',{willReadFrequently:true});
+       if(mode==='crop'){
+        const side=Math.min(img.width,img.height);
+        ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,160,160);
+       }else{
+        const scale=160/Math.max(img.width,img.height),w=img.width*scale,h=img.height*scale;
+        ctx.fillStyle='#808080';ctx.fillRect(0,0,160,160);
+        ctx.drawImage(img,(160-w)/2,(160-h)/2,w,h);
+       }
+       input=window.tf.tidy(()=>window.tf.browser.fromPixels(canvas).expandDims(0));
+       output=model.predict(input);const tensor=Array.isArray(output)?output[0]:output;
+       const scores=Array.from(await tensor.data());
+       if(scores.length!==labels.length||scores.some(v=>!Number.isFinite(v)))throw Error('Sortie invalide');
+       const item={number:k+1,mode,scores,preview:canvas.toDataURL('image/png'),width:img.width,height:img.height,inputType:input.dtype,outputType:tensor.dtype};
+       comparisons.push(item);
+       if(mode==='crop')allScores.push(item);
+      }catch(err){failures.push('Photo '+(k+1)+' ('+mode+') : '+err.message)}
+      finally{input?.dispose?.();if(output)(Array.isArray(output)?output:[output]).forEach(t=>t.dispose?.())}
+     }
     }catch(err){failures.push('Photo '+(k+1)+' : '+err.message)}
-    finally{img?.close?.();input?.dispose?.();if(output)(Array.isArray(output)?output:[output]).forEach(t=>t.dispose?.())}
+    finally{img?.close?.()}
    }
    if(!allScores.length)throw Error('Aucune photo analysable. '+failures.join(' ; '));
    const n=allScores[0].scores.length;
@@ -557,6 +574,18 @@ if(page==='identifier'){
    const warning=document.createElement('p');warning.textContent='⚠️ Le modèle peut proposer des espèces absentes de France : TAXREF ne confirme pas leur présence locale et aucune répartition départementale n’est validée. Les caractères non visibles ne prouvent pas leur absence. Les espèces dangereuses restent possibles même si elles ne figurent pas au classement. Ne jamais utiliser ce résultat pour décider de consommer.';result.append(warning);
    const detail=document.createElement('details');const title=document.createElement('summary');title.textContent='Voir les résultats de chaque photo';detail.append(title);
    for(const item of allScores){const best=item.scores.map((v,i)=>({i,v})).sort((a,b)=>b.v-a.v).slice(0,3);const p=document.createElement('p');p.textContent='Photo '+item.number+' : '+best.map(x=>renderLabel(x.i)).join(' · ');detail.append(p)}result.append(detail);
+   const diagnostic=document.createElement('details');diagnostic.open=true;
+   const diagnosticTitle=document.createElement('summary');diagnosticTitle.textContent='Test comparatif : recadrage / image entière';diagnostic.append(diagnosticTitle);
+   const intro=document.createElement('p');intro.textContent='Le classement principal reste inchangé. Les marges grises sont expérimentales. Les scores bruts ne sont pas des probabilités.';diagnostic.append(intro);
+   const target=labels.findIndex(l=>/^boletus edulis(?:\s|$)/i.test(l));
+   for(const item of comparisons){
+    const p=document.createElement('p');p.textContent='Photo '+item.number+' — '+(item.mode==='crop'?'Recadrage centré':'Image entière sans déformation')+' ('+item.width+' × '+item.height+' → 160 × 160)';diagnostic.append(p);
+    const im=document.createElement('img');im.src=item.preview;im.width=160;im.height=160;im.alt='Image réellement analysée';diagnostic.append(im);
+    const info=document.createElement('p');info.textContent='Entrée '+item.inputType+' / sortie '+item.outputType+' ; somme brute '+item.scores.reduce((a,b)=>a+b,0).toFixed(2)+(target>=0?' ; Cèpe de Bordeaux : '+item.scores[target].toFixed(2):'');diagnostic.append(info);
+    const best=item.scores.map((v,i)=>({i,v})).sort((a,b)=>b.v-a.v).slice(0,10);
+    const list=document.createElement('p');list.textContent=best.map(x=>renderLabel(x.i)+' : '+x.v.toFixed(2)).join(' · ');diagnostic.append(list);
+   }
+   result.append(diagnostic);
    if(failures.length){const p=document.createElement('p');p.textContent='Photos non analysées : '+failures.join(' ; ');result.append(p)}
    const foot=document.createElement('p');foot.textContent='Le classement moyen est exploratoire : des vues différentes peuvent produire des résultats contradictoires. Les scores ne sont pas des probabilités. Vérifie que toutes les photos montrent le même champignon.';result.append(foot);
 
