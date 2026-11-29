@@ -663,11 +663,18 @@ const carStatus=document.getElementById('carStatus'),carArrival=document.getElem
 const carSave=document.getElementById('saveCar'),carFind=document.getElementById('findCar'),carArrived=document.getElementById('arrivedCar'),carCancel=document.getElementById('cancelCar');
 function carDistance(a,b,c,d){const rad=Math.PI/180,x=(c-a)*rad,y=(d-b)*rad,z=Math.sin(x/2)**2+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin(y/2)**2;return 12742000*Math.asin(Math.min(1,Math.sqrt(z)))}
 function carRender(){
- if(carMarker){map.removeLayer(carMarker);carMarker=null}
- if(carLine){map.removeLayer(carLine);carLine=null}
+ if(!car&&carMarker){map.removeLayer(carMarker);carMarker=null}
+ if(!car&&carLine){map.removeLayer(carLine);carLine=null}
  carFind.hidden=carArrived.hidden=carCancel.hidden=!car;carSave.textContent=car?'🚗 Modifier le stationnement':'🚗 Enregistrer ma voiture';
  if(!car){carStatus.textContent='Aucun véhicule enregistré.';carArrival.hidden=true;return}
- carMarker=L.marker([car.lat,car.lng],{title:'Voiture enregistrée'}).bindPopup('🚗 Votre voiture — point enregistré sur cet appareil.').addTo(map);
+ if(!carMarker){
+  const icon=L.divIcon({className:'mycomap-car-marker',html:'<span style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;background:#c62828;border:3px solid white;border-radius:50%;box-shadow:0 2px 6px #0007;font-size:21px">🚗</span>',iconSize:[42,42],iconAnchor:[21,21],popupAnchor:[0,-22]});
+  const popup=document.createElement('div'),title=document.createElement('b'),arrived=document.createElement('button'),remove=document.createElement('button');
+  title.textContent='🚗 Ma voiture';arrived.type=remove.type='button';arrived.textContent='✓ Je suis bien arrivé';remove.textContent='Supprimer le stationnement';remove.className='secondary';
+  arrived.onclick=()=>carArrived.click();remove.onclick=()=>carCancel.click();
+  popup.append(title,document.createElement('br'),arrived,document.createElement('br'),remove);
+  carMarker=L.marker([car.lat,car.lng],{icon,title:'Voiture enregistrée',alt:'Voiture enregistrée',zIndexOffset:500}).bindPopup(popup).addTo(map);
+ }else carMarker.setLatLng([car.lat,car.lng]);
  carStatus.textContent='🚗 Voiture mémorisée'+(carLastDistance!==null?' · '+Math.round(carLastDistance)+' m à vol d’oiseau':'')+(car.armed?' · retour surveillé':' · éloignez-vous pour activer le retour')+'.';
 }
 function carStopWatch(){if(carWatch!==null&&navigator.geolocation){navigator.geolocation.clearWatch(carWatch);carWatch=null}}
