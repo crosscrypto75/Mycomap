@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "experimental_unreviewed",
-  "method": "Positive compatibility only; unmatched observations are variable or unassessed, never exclusions. Tree proximity is ecological context, not proof. No calibrated probabilities.",
+  "method": "Positive compatibility only; unmatched observations are variable or unassessed, never exclusions. Tree proximity is ecological context, not proof. No calibrated probabilities. Dimensions are illustrative unreviewed ranges, not exclusion limits. Generic traits are not species-specific.",
   "species": {
     "boletus edulis": {
       "compatible": {
@@ -16,6 +16,72 @@
         ],
         "Hymenium": [
           "pores"
+        ],
+        "Habitat": [
+          "soil"
+        ],
+        "Ring": [
+          "no"
+        ],
+        "Volva": [
+          "no"
+        ],
+        "Stem": [
+          "fibrous"
+        ],
+        "StemCore": [
+          "solid"
+        ],
+        "FleshFirm": [
+          "firm"
+        ],
+        "PoreColor": [
+          "white",
+          "yellow",
+          "olive"
+        ],
+        "TubeDetach": [
+          "easy"
+        ],
+        "Shape": [
+          "massif",
+          "ventru",
+          "cylindrique"
+        ],
+        "CapColor": [
+          "brown",
+          "ochre",
+          "cream"
+        ],
+        "Tree": [
+          "oak",
+          "beech",
+          "pine",
+          "chestnut",
+          "birch"
+        ],
+        "TubeFirm": [
+          "firm"
+        ],
+        "PoreChange": [
+          "stable"
+        ],
+        "Smell": [
+          "fungal"
+        ]
+      },
+      "dimensions": {
+        "CapSize": [
+          5,
+          30
+        ],
+        "StemSize": [
+          4,
+          25
+        ],
+        "StemWidth": [
+          2,
+          10
         ]
       }
     },
@@ -33,6 +99,40 @@
         "CapColor": [
           "brown",
           "black"
+        ],
+        "Hymenium": [
+          "pores"
+        ],
+        "Habitat": [
+          "soil"
+        ],
+        "Ring": [
+          "no"
+        ],
+        "Volva": [
+          "no"
+        ],
+        "Stem": [
+          "fibrous"
+        ],
+        "StemCore": [
+          "solid"
+        ],
+        "FleshFirm": [
+          "firm"
+        ],
+        "PoreColor": [
+          "white",
+          "yellow",
+          "olive"
+        ],
+        "TubeDetach": [
+          "easy"
+        ],
+        "Shape": [
+          "massif",
+          "ventru",
+          "cylindrique"
         ]
       }
     },
@@ -49,6 +149,40 @@
         ],
         "Cap": [
           "dry"
+        ],
+        "Hymenium": [
+          "pores"
+        ],
+        "Habitat": [
+          "soil"
+        ],
+        "Ring": [
+          "no"
+        ],
+        "Volva": [
+          "no"
+        ],
+        "Stem": [
+          "fibrous"
+        ],
+        "StemCore": [
+          "solid"
+        ],
+        "FleshFirm": [
+          "firm"
+        ],
+        "PoreColor": [
+          "white",
+          "yellow",
+          "olive"
+        ],
+        "TubeDetach": [
+          "easy"
+        ],
+        "Shape": [
+          "massif",
+          "ventru",
+          "cylindrique"
         ]
       }
     },
@@ -66,6 +200,40 @@
         "CapColor": [
           "brown",
           "red"
+        ],
+        "Hymenium": [
+          "pores"
+        ],
+        "Habitat": [
+          "soil"
+        ],
+        "Ring": [
+          "no"
+        ],
+        "Volva": [
+          "no"
+        ],
+        "Stem": [
+          "fibrous"
+        ],
+        "StemCore": [
+          "solid"
+        ],
+        "FleshFirm": [
+          "firm"
+        ],
+        "PoreColor": [
+          "white",
+          "yellow",
+          "olive"
+        ],
+        "TubeDetach": [
+          "easy"
+        ],
+        "Shape": [
+          "massif",
+          "ventru",
+          "cylindrique"
         ]
       }
     },
@@ -77,6 +245,12 @@
         "Ornament": [
           "smooth",
           "fibres"
+        ],
+        "Hymenium": [
+          "pores"
+        ],
+        "Habitat": [
+          "soil"
         ]
       }
     },
@@ -87,6 +261,12 @@
         ],
         "Ornament": [
           "network"
+        ],
+        "Hymenium": [
+          "pores"
+        ],
+        "Habitat": [
+          "soil"
         ]
       }
     },
@@ -102,6 +282,12 @@
         "Change": [
           "grey",
           "black"
+        ],
+        "Hymenium": [
+          "pores"
+        ],
+        "Habitat": [
+          "soil"
         ]
       }
     },
@@ -112,6 +298,12 @@
         ],
         "Tree": [
           "birch"
+        ],
+        "Hymenium": [
+          "pores"
+        ],
+        "Habitat": [
+          "soil"
         ]
       }
     },
@@ -126,6 +318,12 @@
         ],
         "PoreChange": [
           "blue"
+        ],
+        "Hymenium": [
+          "pores"
+        ],
+        "Habitat": [
+          "soil"
         ]
       }
     },
@@ -140,6 +338,12 @@
         ],
         "Change": [
           "blue"
+        ],
+        "Hymenium": [
+          "pores"
+        ],
+        "Habitat": [
+          "soil"
         ]
       }
     },
@@ -155,6 +359,12 @@
         ],
         "Ornament": [
           "network"
+        ],
+        "Hymenium": [
+          "pores"
+        ],
+        "Habitat": [
+          "soil"
         ]
       }
     },
@@ -168,6 +378,12 @@
         ],
         "Ring": [
           "no"
+        ],
+        "Hymenium": [
+          "pores"
+        ],
+        "Habitat": [
+          "soil"
         ]
       }
     },
@@ -181,6 +397,12 @@
         ],
         "Ring": [
           "yes"
+        ],
+        "Hymenium": [
+          "pores"
+        ],
+        "Habitat": [
+          "soil"
         ]
       }
     }
