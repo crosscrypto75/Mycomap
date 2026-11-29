@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "status": "experimental_unreviewed",
+  "method": "Positive compatibility only; unmatched observations are variable or unassessed, never exclusions. Tree proximity is ecological context, not proof. No calibrated probabilities.",
+  "species": {
+    "boletus edulis": {
+      "compatible": {
+        "Ornament": [
+          "network"
+        ],
+        "Flesh": [
+          "white"
+        ],
+        "Change": [
+          "stable"
+        ],
+        "Hymenium": [
+          "pores"
+        ]
+      }
+    },
+    "boletus aereus": {
+      "compatible": {
+        "Ornament": [
+          "network"
+        ],
+        "Flesh": [
+          "white"
+        ],
+        "Change": [
+          "stable"
+        ],
+        "CapColor": [
+          "brown",
+          "black"
+        ]
+      }
+    },
+    "boletus reticulatus": {
+      "compatible": {
+        "Ornament": [
+          "network"
+        ],
+        "Flesh": [
+          "white"
+        ],
+        "Change": [
+          "stable"
+        ],
+        "Cap": [
+          "dry"
+        ]
+      }
+    },
+    "boletus pinophilus": {
+      "compatible": {
+        "Ornament": [
+          "network"
+        ],
+        "Flesh": [
+          "white"
+        ],
+        "Change": [
+          "stable"
+        ],
+        "CapColor": [
+          "brown",
+          "red"
+        ]
+      }
+    },
+    "imleria badia": {
+      "compatible": {
+        "PoreChange": [
+          "blue"
+        ],
+        "Ornament": [
+          "smooth",
+          "fibres"
+        ]
+      }
+    },
+    "tylopilus felleus": {
+      "compatible": {
+        "PoreColor": [
+          "pink"
+        ],
+        "Ornament": [
+          "network"
+        ]
+      }
+    },
+    "leccinum aurantiacum": {
+      "compatible": {
+        "Ornament": [
+          "scales"
+        ],
+        "CapColor": [
+          "orange",
+          "red"
+        ],
+        "Change": [
+          "grey",
+          "black"
+        ]
+      }
+    },
+    "leccinum scabrum": {
+      "compatible": {
+        "Ornament": [
+          "scales"
+        ],
+        "Tree": [
+          "birch"
+        ]
+      }
+    },
+    "neoboletus luridiformis": {
+      "compatible": {
+        "PoreColor": [
+          "red",
+          "orange"
+        ],
+        "Change": [
+          "blue"
+        ],
+        "PoreChange": [
+          "blue"
+        ]
+      }
+    },
+    "suillellus luridus": {
+      "compatible": {
+        "Ornament": [
+          "network"
+        ],
+        "PoreColor": [
+          "red",
+          "orange"
+        ],
+        "Change": [
+          "blue"
+        ]
+      }
+    },
+    "rubroboletus satanas": {
+      "compatible": {
+        "Shape": [
+          "bulbeux",
+          "ventru"
+        ],
+        "PoreColor": [
+          "red",
+          "orange"
+        ],
+        "Ornament": [
+          "network"
+        ]
+      }
+    },
+    "suillus granulatus": {
+      "compatible": {
+        "CapMoisture": [
+          "sticky"
+        ],
+        "Tree": [
+          "pine"
+        ],
+        "Ring": [
+          "no"
+        ]
+      }
+    },
+    "suillus luteus": {
+      "compatible": {
+        "CapMoisture": [
+          "sticky"
+        ],
+        "Tree": [
+          "pine"
+        ],
+        "Ring": [
+          "yes"
+        ]
+      }
+    }
+  }
+}
