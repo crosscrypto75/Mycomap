@@ -1,0 +1,24 @@
+name: Recognition benchmark
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tests/recognition/**'
+      - '.github/workflows/recognition-benchmark.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install tensorflow-cpu==2.16.1 Pillow==10.4.0
+      - run: python tests/recognition/benchmark.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recognition-report
+          path: recognition-report.json
