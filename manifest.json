@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "MycoMap",
+  "short_name": "MycoMap",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#173b2b",
+  "theme_color": "#173b2b",
+  "icons": [
+    {
+      "src": "./mycomap-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
