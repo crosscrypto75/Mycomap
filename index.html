@@ -6,9 +6,366 @@
 *{box-sizing:border-box}body{margin:0;font:15px system-ui,-apple-system,sans-serif;color:#17291f}#map{position:fixed;inset:0}.panel{position:absolute;z-index:1000;top:12px;left:12px;background:#fffffff2;padding:12px;border-radius:14px;box-shadow:0 3px 16px #0003;max-width:min(335px,calc(100vw - 24px));max-height:70vh;overflow:auto}h1{font-size:20px;margin:0 0 4px}p{margin:5px 0 9px;font-size:12px}button,select,input{font:inherit}button{border:0;background:#236644;color:white;padding:9px 11px;border-radius:9px;margin:3px 3px 3px 0;cursor:pointer}button.secondary{background:#e4ede6;color:#173b2b}label{display:block;margin:7px 0}.small{font-size:12px}.status{padding:7px;background:#eaf3eb;border-radius:8px}.bottom{position:absolute;bottom:16px;left:12px;z-index:1000;background:#fffE;border-radius:10px;padding:7px;font-size:11px;max-width:80vw}input[type=text],select{max-width:100%;padding:8px;border:1px solid #ccc;border-radius:7px} .leaflet-control-attribution{font-size:9px!important}.panel.collapsed{width:auto;max-height:none;overflow:visible}.panel.collapsed #panelBody{display:none}.panelHead{display:flex;align-items:center;gap:10px;justify-content:space-between}.panelHead h1{margin:0}#togglePanel{margin:0;white-space:nowrap}.spotCard{position:absolute;z-index:1001;bottom:48px;left:12px;background:#fff;box-shadow:0 4px 20px #0004;padding:12px;border-radius:12px;width:min(350px,calc(100vw - 24px));max-height:42vh;overflow:auto}.spotCard[hidden]{display:none}.gpsFab{position:absolute;right:12px;bottom:112px;z-index:1100;border-radius:50%;width:55px;height:55px;font-size:25px;box-shadow:0 3px 15px #0006;background:#175b38}.observationModal{position:fixed;inset:0;z-index:2200;background:#0008;display:flex;align-items:center;justify-content:center;padding:14px}.observationModal[hidden]{display:none}.observationBox{background:white;border-radius:15px;padding:18px;width:min(390px,100%);max-height:85vh;overflow:auto}.observationBox input,.observationBox select,.observationBox textarea{width:100%;padding:9px;border:1px solid #ccc;border-radius:8px;margin:5px 0 10px;font:inherit}.spotCard h3{margin:0 0 7px}.spotCard select{width:100%}@media(max-width:600px){.panel{top:8px;left:8px;padding:10px;max-height:55vh}.bottom{bottom:10px}}
 
 /* Navigation mobile */
-#appNav{position:fixed;bottom:0;left:0;right:0;z-index:1800;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#fff;box-shadow:0 -3px 18px #0002;padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:2px}#appNav button{background:transparent;color:#42564a;font-size:10px;margin:0;padding:5px 0;min-width:0}#appNav button b{display:block;font-size:22px;font-weight:400}#appNav button.active{color:#12633d;background:#e5f4e9}#appView{position:fixed;z-index:1600;inset:0 0 calc(65px + env(safe-area-inset-bottom)) 0;background:#f6faf7;overflow:auto;padding:18px 16px 30px}#appView[hidden]{display:none}#appView h2{margin:0 0 12px}#appView .card{background:white;padding:13px;border-radius:13px;margin:10px 0;box-shadow:0 2px 9px #0001}#appView input,#appView textarea,#appView select{width:100%;padding:9px;border:1px solid #cbd8ce;border-radius:8px}#appView textarea{min-height:85px}.bottom{bottom:calc(77px + env(safe-area-inset-bottom))}.gpsFab{bottom:calc(115px + env(safe-area-inset-bottom))}.spotCard{bottom:calc(90px + env(safe-area-inset-bottom))}#appView[hidden]~#appNav{}@media(max-width:600px){.bottom{display:none}.panel{max-height:52vh}}.mycoFoodBadge{display:inline-flex;align-items:center;gap:5px;max-width:220px;padding:5px 8px;border-radius:11px;background:#fffef5;color:#1a3526;font-weight:700;font-size:17px;box-shadow:0 2px 9px #0005}.mycoFoodBadge small{font-size:11px;line-height:1.2}.mycoFoodBadge.mild_toxic,.mycoFoodBadge.severe_toxic{background:#fff0e7;color:#852400}.mycoFoodBadge.deadly{background:#3a1115;color:#fff}.mycoFoodBadge.unknown{font-size:12px}.mycoFoodBadge .mycoPic svg{width:32px;height:32px}</style></head><body><div id="map"></div><div class="panel" id="panel"><div class="panelHead"><h1>🍄 MycoMap</h1><button id="togglePanel" aria-expanded="true" aria-controls="panelBody">− Réduire</button></div><div id="panelBody"><p>Prospection autour de Blain · carte satellite, cadastre et observations privées</p><div id="status" class="status small">Chargement de la carte…</div>
+#appNav{position:fixed;bottom:0;left:0;right:0;z-index:1800;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#fff;box-shadow:0 -3px 18px #0002;padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:2px}#appNav button{background:transparent;color:#42564a;font-size:10px;margin:0;padding:5px 0;min-width:0}#appNav button b{display:block;font-size:22px;font-weight:400}#appNav button.active{color:#12633d;background:#e5f4e9}#appView{position:fixed;z-index:1600;inset:0 0 calc(65px + env(safe-area-inset-bottom)) 0;background:#f6faf7;overflow:auto;padding:18px 16px 30px}#appView[hidden]{display:none}#appView h2{margin:0 0 12px}#appView .card{background:white;padding:13px;border-radius:13px;margin:10px 0;box-shadow:0 2px 9px #0001}#appView input,#appView textarea,#appView select{width:100%;padding:9px;border:1px solid #cbd8ce;border-radius:8px}#appView textarea{min-height:85px}.bottom{bottom:calc(77px + env(safe-area-inset-bottom))}.gpsFab{bottom:calc(115px + env(safe-area-inset-bottom))}.spotCard{bottom:calc(90px + env(safe-area-inset-bottom))}#appView[hidden]~#appNav{}@media(max-width:600px){.bottom{display:none}.panel{max-height:52vh}}.mycoFoodBadge{display:inline-flex;align-items:center;gap:5px;max-width:220px;padding:5px 8px;border-radius:11px;background:#fffef5;color:#1a3526;font-weight:700;font-size:17px;box-shadow:0 2px 9px #0005}.mycoFoodBadge small{font-size:11px;line-height:1.2}.mycoFoodBadge.mild_toxic,.mycoFoodBadge.severe_toxic{background:#fff0e7;color:#852400}.mycoFoodBadge.deadly{background:#3a1115;color:#fff}.mycoFoodBadge.unknown{font-size:12px}.mycoFoodBadge .mycoPic svg{width:32px;height:32px}</style><style id="mycomap-design-v1">
+/* MycoMap / Forest Glass v1 — presentation only. No external assets or runtime dependency. */
+:root {
+  --mc-bg:#f1f5ef;
+  --mc-surface:#fffefa;
+  --mc-ink:#182d24;
+  --mc-muted:#475b50;
+  --mc-accent:#216346;
+  --mc-accent-pressed:#154a32;
+  --mc-soft:#e4efe5;
+  --mc-line:#c8d6ca;
+  --mc-glass:rgba(251,253,248,.94);
+  --mc-float:0 10px 32px rgba(13,36,24,.23),inset 0 1px 0 rgba(255,255,255,.95);
+  --mc-radius:22px;
+  --mc-space:14px;
+  --mc-nav-height:72px;
+  --mc-edge:12px;
+  --mc-safe-bottom:env(safe-area-inset-bottom,0px);
+  --mc-safe-top:env(safe-area-inset-top,0px);
+}
+html { -webkit-text-size-adjust:100%; }
+body {
+  font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  color:var(--mc-ink);
+  background:var(--mc-bg);
+  accent-color:var(--mc-accent);
+}
+[hidden] { display:none!important; }
+h1,h2,h3 { letter-spacing:-.025em; line-height:1.16; }
+h1 { font-size:22px; font-weight:740; }
+h2 { font-size:clamp(26px,4vw,36px); font-weight:730; }
+h3 { font-size:19px; font-weight:680; }
+p { font-size:15px; line-height:1.55; }
+small,.small { font-size:13px; line-height:1.45; }
+button,select,input,textarea { font:inherit; }
+button {
+  background:var(--mc-accent); color:#fff; font-weight:650;
+  min-height:44px; padding:10px 14px; border-radius:14px;
+  transition:background-color .16s ease, box-shadow .16s ease;
+  overflow-wrap:anywhere; max-width:100%;
+}
+button:active { background:var(--mc-accent-pressed); }
+button.secondary { background:var(--mc-soft); color:var(--mc-ink); }
+button.secondary:active { background:#c9e0cf; }
+button:disabled { opacity:.58; cursor:not-allowed; }
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,
+summary:focus-visible,a:focus-visible {
+  outline:3px solid #19724a; outline-offset:3px;
+}
+a { color:#165538; text-underline-offset:3px; overflow-wrap:anywhere; }
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,
+#appView input:not([type=checkbox]):not([type=radio]):not([type=range]),
+#appView select,#appView textarea,.observationBox select,.observationBox textarea {
+  min-height:44px; padding:10px 12px; color:var(--mc-ink);
+  background:var(--mc-surface); border:1px solid var(--mc-line);
+  border-radius:13px; max-width:100%; font-size:16px;
+}
+input[type=checkbox],input[type=radio] { width:20px!important; height:20px; margin:0 7px 0 0; vertical-align:middle; flex:none; }
+input[type=range] { min-height:28px; }
+input[type=file] { min-width:0; overflow:hidden; }
+label { line-height:1.45; }
+label:has(>input[type=checkbox]),label:has(>input[type=radio]) {
+  display:flex; align-items:center; min-height:44px; gap:5px;
+}
+label:has(>select) select { display:block; width:100%; margin-top:5px; }
+summary { min-height:44px; display:list-item; padding:10px 0; cursor:pointer; font-weight:650; }
+hr { border:0; border-top:1px solid var(--mc-line); margin:18px 0; }
+
+/* Content stays opaque. Only floating controls get frosted surfaces. */
+#map { background:#d0dfce; }
+.panel {
+  position:fixed; top:calc(var(--mc-safe-top) + var(--mc-edge)); left:max(var(--mc-edge),env(safe-area-inset-left,0px));
+  width:min(374px,calc(100vw - 2 * var(--mc-edge))); max-width:none;
+  max-height:calc(100vh - var(--mc-nav-height) - var(--mc-safe-top) - var(--mc-safe-bottom) - 48px);
+  max-height:calc(100dvh - var(--mc-nav-height) - var(--mc-safe-top) - var(--mc-safe-bottom) - 48px);
+  background:var(--mc-surface); border:1px solid rgba(255,255,255,.8);
+  box-shadow:var(--mc-float); border-radius:var(--mc-radius); padding:0;
+  overflow:auto; overscroll-behavior:contain;
+}
+.panelHead { position:sticky; top:0; z-index:2; padding:12px 14px; background:var(--mc-surface); border-radius:21px 21px 0 0; gap:8px; }
+.panel.collapsed { width:auto; max-width:calc(100vw - 2 * var(--mc-edge)); }
+.panel.collapsed .panelHead { background:transparent; border-radius:inherit; }
+.panelHead h1 { white-space:nowrap; margin:0; }
+#togglePanel { font-size:13px; background:var(--mc-soft); color:var(--mc-ink); min-height:44px; padding:8px 12px; border-radius:14px; }
+#panelBody { padding:0 14px 14px; }
+#panelBody > p:first-child { color:var(--mc-muted); margin:0 0 12px; font-size:13px; }
+#panelBody > div[style*="border"], #offlinePacks, #ignLegend { border-radius:16px!important; background:var(--mc-surface)!important; border:1px solid var(--mc-line)!important; padding:12px!important; }
+.status { background:var(--mc-soft); border-radius:13px; padding:11px 12px; color:var(--mc-ink); }
+#heatSpecies { display:block; width:100%; margin:8px 0; }
+#scanZones { width:100%; }
+#mcTerrain { width:100%; margin:8px 0 3px; text-align:left; }
+#mcTerrain[aria-pressed=true] { color:#fff; background:var(--mc-accent); }
+#centerPlaceName {
+  margin-top:0!important; margin-right:var(--mc-edge)!important;
+  margin-top:calc(var(--mc-safe-top) + 10px)!important;
+  max-width:min(190px,42vw)!important; min-height:44px;
+  display:flex; align-items:center; background:var(--mc-glass)!important;
+  border-radius:15px!important; border:1px solid rgba(255,255,255,.9);
+  box-shadow:var(--mc-float)!important; font-size:13px!important;
+}
+.gpsFab {
+  position:fixed; right:max(var(--mc-edge),env(safe-area-inset-right,0px));
+  bottom:calc(var(--mc-safe-bottom) + var(--mc-nav-height) + 145px);
+  width:52px; height:52px; margin:0; padding:0; border-radius:19px;
+  background:var(--mc-glass); color:var(--mc-accent); font-size:30px;
+  border:1px solid rgba(255,255,255,.9); box-shadow:var(--mc-float);
+}
+.gpsFab:active { color:#fff; }
+.leaflet-bottom.leaflet-right .leaflet-control-zoom {
+  margin-right:max(var(--mc-edge),env(safe-area-inset-right,0px));
+  margin-bottom:calc(var(--mc-safe-bottom) + var(--mc-nav-height) + 23px);
+  border:1px solid rgba(255,255,255,.88); border-radius:17px; overflow:hidden; box-shadow:var(--mc-float);
+}
+.leaflet-control-zoom a { width:48px!important; height:47px!important; line-height:47px!important; color:var(--mc-ink)!important; background:var(--mc-glass)!important; }
+.leaflet-control-attribution { margin:0 5px 0 0!important; font-size:10px!important; color:#20382b!important; background:rgba(255,255,255,.95)!important; }
+.leaflet-popup-content-wrapper { border-radius:18px; color:var(--mc-ink); }
+.leaflet-popup-content { font-size:14px; line-height:1.5; }
+.bottom {
+  left:auto; right:76px; bottom:calc(var(--mc-nav-height) + var(--mc-safe-bottom) + 24px);
+  width:min(340px,calc(100vw - 84px)); padding:8px 11px; font-size:11px; border-radius:12px;
+  background:var(--mc-glass); box-shadow:0 2px 12px rgba(13,36,24,.18);
+}
+.spotCard {
+  position:fixed; left:max(var(--mc-edge),env(safe-area-inset-left,0px)); bottom:calc(var(--mc-nav-height) + var(--mc-safe-bottom) + 24px);
+  width:min(374px,calc(100vw - 2 * var(--mc-edge))); max-height:45vh;
+  background:var(--mc-surface); box-shadow:var(--mc-float); padding:16px; border-radius:var(--mc-radius);
+  overscroll-behavior:contain;
+}
+
+/* Original navigation: seven real destinations, always reachable, compact phone labels. */
+#appNav {
+  left:50%; right:auto; transform:translateX(-50%);
+  bottom:calc(var(--mc-safe-bottom) + 12px);
+  width:min(740px,calc(100vw - max(14px,env(safe-area-inset-left,0px)) - max(14px,env(safe-area-inset-right,0px))));
+  grid-template-columns:repeat(7,minmax(45px,1fr)); gap:2px;
+  min-height:var(--mc-nav-height); padding:6px; border-radius:24px;
+  border:1px solid rgba(255,255,255,.90);
+  box-shadow:var(--mc-float); background:var(--mc-glass); overflow-x:auto; scrollbar-width:thin;
+}
+#appNav button {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:4px; min-height:58px; min-width:0; padding:5px 1px;
+  border-radius:16px; color:#41574b; font-size:11px; line-height:1.1;
+  white-space:nowrap; font-weight:650; overflow-wrap:normal;
+}
+#appNav .mc-nav-compact { display:none; }
+#appNav button b { font-size:22px; line-height:1.12; filter:grayscale(1); }
+#appNav button.active { color:#154b32; background:#dcebdd; }
+#appNav button.active b { filter:none; }
+#appNav button:active { background:#c8dfcc; }
+#appNav button:focus-visible { outline-offset:-3px; }
+
+/* Sections: a centered readable column, picture-led catalog, clear fields. */
+#appView {
+  inset:0; padding:calc(var(--mc-safe-top) + 24px) max(16px,env(safe-area-inset-right,0px)) calc(var(--mc-safe-bottom) + var(--mc-nav-height) + 40px) max(16px,env(safe-area-inset-left,0px));
+  background:var(--mc-bg); overscroll-behavior:contain;
+  scroll-padding-bottom:calc(var(--mc-nav-height) + var(--mc-safe-bottom) + 30px);
+}
+#appView > * { max-width:740px; margin-left:auto!important; margin-right:auto!important; }
+#appView > h2 { margin-top:0; margin-bottom:12px; }
+#appView > p { color:var(--mc-muted); margin-bottom:16px; }
+#appView .card {
+  background:var(--mc-surface); padding:18px; border-radius:20px; margin-block:12px;
+  box-shadow:0 2px 9px rgba(21,51,33,.06); overflow-wrap:anywhere;
+}
+#appView .card h3 { margin:0 0 12px; }
+#appView .card p { font-size:15px; }
+#appView .card > :last-child { margin-bottom:0; }
+#appView > button { display:block; width:fit-content; margin-left:max(0px,calc((100% - 740px)/2))!important; }
+#appView #catalogSearch { display:block; }
+#appView [data-group] { border-radius:999px; font-size:13px; margin:0; padding:10px 13px; }
+#speciesHero { height:clamp(300px,48vw,420px)!important; }
+#catalogList .card { border-radius:24px!important; }
+#catalogList .mycoFoodBadge { font-size:17px; }
+#catalogList a { overflow-wrap:anywhere; }
+#mycoLexOverlay { background:var(--mc-bg)!important; color:var(--mc-ink)!important; padding-bottom:40px!important; }
+#mycoLexOverlay .card { background:var(--mc-surface); padding:15px; border-radius:18px; margin:10px 0; }
+.observationModal { padding:calc(var(--mc-safe-top) + 10px) 12px calc(var(--mc-safe-bottom) + 10px); background:rgba(8,27,17,.58); }
+.observationBox { width:min(480px,100%); max-height:100%; padding:20px; border-radius:24px; background:var(--mc-surface); box-shadow:var(--mc-float); overscroll-behavior:contain; }
+.observationBox input:not([type=checkbox]) { min-height:44px; }
+.observationBox input[type=checkbox] { width:20px!important; height:20px; }
+.observationBox fieldset { border-radius:16px!important; }
+@supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))) {
+  #appNav,.panel.collapsed,.gpsFab,#centerPlaceName {
+    background:rgba(248,252,246,.87)!important;
+    -webkit-backdrop-filter:blur(14px) saturate(125%); backdrop-filter:blur(14px) saturate(125%);
+  }
+}
+@media (min-width:601px) and (max-width:820px) {
+  .panel { max-height:calc(100dvh - var(--mc-nav-height) - var(--mc-safe-top) - var(--mc-safe-bottom) - 115px); }
+  .bottom { left:var(--mc-edge); right:auto; }
+}
+@media (max-width:600px) {
+  :root { --mc-edge:9px; --mc-nav-height:70px; }
+  .panel { width:min(355px,calc(100vw - 18px)); max-height:57vh; max-height:57dvh; }
+  #centerPlaceName { margin-top:calc(var(--mc-safe-top) + 80px)!important; max-width:150px!important; }
+  .bottom { display:none; }
+  .spotCard { max-height:42vh; }
+  #appNav { width:calc(100vw - 14px); gap:1px; padding:5px; }
+  #appNav button { font-size:10.5px; }
+  #catalogSearch + div { flex-wrap:nowrap!important; overflow-x:auto; overscroll-behavior-x:contain; padding:3px 1px 9px; scrollbar-width:thin; }
+  #appView [data-group] { flex:none; }
+  #appView .card { padding:16px; }
+}
+@media (max-width:360px) {
+  #appNav { width:calc(100vw - 4px); grid-template-columns:repeat(7,minmax(44px,1fr)); gap:0; padding:3px; }
+  #appNav button { font-size:10px; }
+  #appNav .mc-nav-full { display:none; }
+  #appNav .mc-nav-compact { display:inline; }
+  .panelHead { padding:9px 10px; }
+}
+@media (max-height:480px) and (orientation:landscape) {
+  .panel { max-height:calc(100dvh - var(--mc-nav-height) - var(--mc-safe-bottom) - var(--mc-safe-top) - 28px); }
+  .gpsFab { bottom:calc(var(--mc-nav-height) + var(--mc-safe-bottom) + 120px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  button { transition:none; }
+}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
+  #appNav,.panel,.panel.collapsed,.gpsFab,#centerPlaceName {
+    background:#fffefa!important; -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
+  }
+}
+html[data-mc-terrain] #appNav,html[data-mc-terrain] .panel,html[data-mc-terrain] .gpsFab,
+html[data-mc-terrain] #centerPlaceName {
+  background:#fffefa!important; -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
+}
+html[data-mc-terrain] { --mc-muted:#283e31; --mc-line:#7e9584; --mc-accent:#175335; }
+</style>
+<style id="mycomap-design-v2">
+:root{--mc-nav-height:62px;--mc-glass:rgba(248,252,246,.69);--mc-float:0 5px 20px rgba(13,36,24,.19),inset 0 1px 0 rgba(255,255,255,.55)}
+#appNav,.panel.collapsed,#centerPlaceName{background:rgba(248,252,246,.69)!important;-webkit-backdrop-filter:blur(16px) saturate(135%);backdrop-filter:blur(16px) saturate(135%)}
+.gpsFab,.leaflet-control-zoom a{background:rgba(248,252,246,.46)!important;color:#173b2b!important;-webkit-backdrop-filter:blur(10px) saturate(125%);backdrop-filter:blur(10px) saturate(125%);text-shadow:0 0 3px #fff}
+.gpsFab{width:46px;height:46px;border-radius:16px;bottom:calc(var(--mc-safe-bottom) + var(--mc-nav-height) + 132px);border-color:rgba(255,255,255,.58)}
+.gpsFab svg{width:24px;height:24px;vertical-align:middle;filter:drop-shadow(0 0 2px #fff)}
+.leaflet-control-zoom a{width:44px!important;height:44px!important;line-height:44px!important}
+.leaflet-bottom.leaflet-right .leaflet-control-zoom{border-color:rgba(255,255,255,.58);border-radius:16px}
+#appNav{padding:4px;gap:1px;border-radius:22px;grid-template-columns:repeat(7,minmax(44px,1fr))}
+#appNav button{min-height:52px;font-weight:550;gap:3px;font-size:10px}
+#appNav button b{display:flex;align-items:center;justify-content:center;filter:none}
+#appNav button svg{width:23px;height:23px}
+#appNav button.active{background:rgba(215,235,219,.75);color:#175335}
+.panelHead{padding:6px 10px}.panelHead h1{font-size:18px;font-weight:680}
+#togglePanel{background:transparent;font-weight:550;padding:6px 9px}
+#centerPlaceName{font-weight:550}
+#appView:not([hidden]){animation:mcReveal .2s ease-out}
+@keyframes mcReveal{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){:root{--mc-nav-height:62px}#centerPlaceName{margin-top:calc(var(--mc-safe-top) + 64px)!important}.panel:not(.collapsed){top:auto;bottom:calc(var(--mc-safe-bottom) + var(--mc-nav-height) + 20px);width:calc(100vw - 18px);max-height:62dvh;animation:mcReveal .2s ease-out}.panel:not(.collapsed) .panelHead:before{content:"";position:absolute;top:3px;left:calc(50% - 17px);width:34px;height:4px;border-radius:4px;background:var(--mc-line)}.panel:not(.collapsed) .panelHead{padding-top:12px}#appNav .mc-nav-full{display:none}#appNav .mc-nav-compact{display:inline}}
+@media(prefers-color-scheme:dark){html:not([data-mc-terrain]){--mc-bg:#17251e;--mc-surface:#24352b;--mc-ink:#edf5ee;--mc-muted:#c0d0c4;--mc-line:#53685a;--mc-soft:#344b3b;--mc-accent:#287451}html:not([data-mc-terrain]) #appNav,html:not([data-mc-terrain]) .panel.collapsed,html:not([data-mc-terrain]) #centerPlaceName{background:rgba(27,45,34,.78)!important;color:#edf5ee!important}html:not([data-mc-terrain]) #appNav button{color:#d5e5d8}html:not([data-mc-terrain]) #appNav button.active{background:#365c45;color:#fff}html:not([data-mc-terrain]) .gpsFab,html:not([data-mc-terrain]) .leaflet-control-zoom a{background:rgba(27,45,34,.65)!important;color:#fff!important;text-shadow:none}html:not([data-mc-terrain]) .gpsFab svg{filter:none}html:not([data-mc-terrain]) #togglePanel{color:#edf5ee}}
+@media(prefers-reduced-motion:reduce){#appView,.panel{animation:none!important}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#appNav,.panel.collapsed,#centerPlaceName,.gpsFab,.leaflet-control-zoom a{background:#fffefa!important;color:#173b2b!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+html[data-mc-terrain] .leaflet-control-zoom a,html[data-mc-terrain] .gpsFab{background:#fffefa!important;color:#173b2b!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style><style id="mycomap-glass-v3">
+.mc-brand-logo{display:inline-flex;width:27px;height:27px;vertical-align:middle;flex-shrink:0}.mc-brand-logo svg{width:100%;height:100%}.panelHead h1{display:flex;align-items:center;gap:6px}
+#centerPlaceName{display:flex;align-items:center;gap:6px}#centerPlaceName:before{content:"";flex:0 0 17px;height:17px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Cpath d='M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Cpath d='M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") center/contain no-repeat}
+@media not all and (prefers-reduced-transparency:reduce){@media not all and (prefers-contrast:more){
+html:not([data-mc-terrain]) #appNav,html:not([data-mc-terrain]) .panel.collapsed,html:not([data-mc-terrain]) #centerPlaceName{background:rgba(248,252,246,.48)!important;border:1px solid rgba(255,255,255,.34)!important;box-shadow:0 4px 16px #13291e26,inset 0 1px 0 #ffffff45!important}
+html:not([data-mc-terrain]) .gpsFab,html:not([data-mc-terrain]) .leaflet-control-zoom a{background:rgba(248,252,246,.30)!important}
+html:not([data-mc-terrain]) .gpsFab,html:not([data-mc-terrain]) .leaflet-control-zoom{border:1px solid rgba(255,255,255,.34)!important}
+@media(prefers-color-scheme:dark){html:not([data-mc-terrain]) #appNav,html:not([data-mc-terrain]) .panel.collapsed,html:not([data-mc-terrain]) #centerPlaceName{background:rgba(19,35,25,.48)!important;text-shadow:0 1px 3px #102219}html:not([data-mc-terrain]) .gpsFab,html:not([data-mc-terrain]) .leaflet-control-zoom a{background:rgba(19,35,25,.35)!important;text-shadow:0 1px 3px #102219}}
+}}
+</style><style id="mycomap-liquid-v4">
+#centerPlaceName{box-sizing:border-box!important;width:max-content!important;max-width:min(210px,48vw)!important;height:auto!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.2;padding:8px 10px!important}
+html:not([data-mc-terrain]){--liquid-tint:rgba(245,255,248,.20);--liquid-ink:#132e20;--liquid-shadow:0 0 3px #fff,0 1px 3px #fff}
+@media(prefers-color-scheme:dark){html:not([data-mc-terrain]){--liquid-tint:rgba(12,30,19,.20);--liquid-ink:#fff;--liquid-shadow:0 1px 3px #102219,0 0 5px #102219}}
+html:not([data-mc-terrain]) :is(#appNav,.panel.collapsed,#centerPlaceName,.gpsFab,.leaflet-control-zoom a){background:linear-gradient(155deg,rgba(255,255,255,.19),transparent 38%,transparent 72%,rgba(255,255,255,.08)),var(--liquid-tint)!important;color:var(--liquid-ink)!important;-webkit-backdrop-filter:blur(5px) saturate(145%);backdrop-filter:blur(5px) saturate(145%);text-shadow:var(--liquid-shadow);box-shadow:inset 0 1px 1px #ffffff80,inset 0 -1px 2px #ffffff24,0 3px 12px #10221930!important}
+html:not([data-mc-terrain]) :is(#appNav,.panel.collapsed,#centerPlaceName,.gpsFab,.leaflet-control-zoom){border:1px solid rgba(255,255,255,.24)!important}
+html:not([data-mc-terrain]) #appNav button,html:not([data-mc-terrain]) #togglePanel{color:var(--liquid-ink)!important;text-shadow:var(--liquid-shadow)}
+html:not([data-mc-terrain]) #appNav button.active{background:rgba(112,172,132,.25)!important}
+html:not([data-mc-terrain]) #appNav svg,html:not([data-mc-terrain]) .gpsFab svg{filter:drop-shadow(0 1px 2px #14271d88)}
+html:not([data-mc-terrain]) .leaflet-control-zoom a:first-child{border-bottom:1px solid #ffffff30!important}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){html:not([data-mc-terrain]) :is(#appNav,.panel.collapsed,#centerPlaceName,.gpsFab,.leaflet-control-zoom a){background:#fffefa!important;color:#173b2b!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html:not([data-mc-terrain]) #appNav button,html:not([data-mc-terrain]) #togglePanel{color:#173b2b!important;text-shadow:none!important}}
+</style><style id="mycomap-v5-fixes">
+.mc-brand-logo{width:32px;height:32px}.mc-brand-logo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:7px}
+#centerPlaceName{display:block!important;width:auto!important;min-width:0!important;max-width:min(210px,55vw)!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;text-align:left!important}
+#centerPlaceName:before{display:inline-block;width:17px;height:17px;vertical-align:-3px;margin-right:6px}
+</style><style id="forest-glass-v6">
+/* Shared surfaces, derived from the validated map controls. */
+:root{--fg-card:linear-gradient(155deg,#ffffff22,transparent 42%,#ffffff09),rgba(224,241,226,.58);--fg-field:rgba(255,255,255,.36);--fg-border:rgba(80,115,91,.32);--fg-link:#155638;--fg-shadow:inset 0 1px 1px #ffffff80,inset 0 -1px 2px #ffffff24,0 3px 12px #10221920}
+@media(prefers-color-scheme:dark){html:not([data-mc-terrain]){--fg-card:linear-gradient(155deg,#ffffff20,transparent 42%,#ffffff08),rgba(74,108,84,.25);--fg-field:rgba(8,24,15,.36);--fg-border:rgba(220,245,226,.28);--fg-link:#a9e5bd;color-scheme:dark}}
+#appView{background:radial-gradient(ellipse at 10% 0%,var(--mc-soft),transparent 65%),var(--mc-bg)}
+#appView h2{font-weight:680;line-height:1.2}
+#appView h3{font-weight:650}
+#appView .card,#mycoLexOverlay .card,.observationBox,.spotCard,.panel:not(.collapsed),#panelBody>div[style*="border"],#offlinePacks,#ignLegend{background:var(--fg-card)!important;border:1px solid var(--fg-border);box-shadow:var(--fg-shadow)!important}
+.panel:not(.collapsed),.spotCard,.observationBox{background:var(--mc-surface)!important;background:linear-gradient(155deg,#ffffff18,transparent 50%),var(--mc-surface)!important}
+@supports ((backdrop-filter:blur(5px)) or (-webkit-backdrop-filter:blur(5px))){html:not([data-mc-terrain]) .panel:not(.collapsed){background:linear-gradient(155deg,#ffffff18,transparent 50%),color-mix(in srgb,var(--mc-surface) 86%,transparent)!important;backdrop-filter:blur(14px) saturate(145%);-webkit-backdrop-filter:blur(14px) saturate(145%)}}
+.panel:not(.collapsed) .panelHead{position:relative;background:transparent}
+#panelBody{min-width:0}
+#appView a,#panelBody a,#mycoLexOverlay a,.observationBox a{color:var(--fg-link)!important}
+:is(#appView,#panelBody,#mycoLexOverlay,.observationBox,.spotCard) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){background:var(--fg-field)!important;border:1px solid var(--fg-border)!important;color:var(--mc-ink);box-shadow:inset 0 1px 3px #10221912}
+:is(#appView,#panelBody,#mycoLexOverlay,.observationBox,.spotCard) button:not([data-group]){background-image:linear-gradient(155deg,#ffffff25,transparent 55%,#ffffff09);border:1px solid var(--fg-border);box-shadow:var(--fg-shadow);font-weight:600}
+:is(#appView,#panelBody,#mycoLexOverlay,.observationBox,.spotCard) button.secondary{background-color:var(--mc-soft)}
+:is(#appView,#panelBody,.observationBox) input::file-selector-button{font:inherit;font-size:13px;border:1px solid var(--fg-border);border-radius:10px;padding:8px;color:var(--mc-ink);background:var(--mc-soft)}
+#appView{scroll-padding-bottom:calc(var(--mc-nav-height) + var(--mc-safe-bottom) + 45px)}
+.mc-ui-icon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.18em;margin-right:.18em;flex:none}
+.mc-ui-icon svg{display:block;width:100%;height:100%}
+body:has(.panel:not(.collapsed)) .gpsFab,body:has(.panel:not(.collapsed)) .leaflet-control-zoom{visibility:hidden}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#appView .card,#mycoLexOverlay .card,.panel:not(.collapsed),.spotCard,.observationBox{background:var(--mc-surface)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+html[data-mc-terrain] :is(#appView .card,#mycoLexOverlay .card,.panel:not(.collapsed),.spotCard,.observationBox){background:var(--mc-surface)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style><style id="forest-glass-v7">
+.mc-ui-icon{vertical-align:-.16em;margin-inline-end:.28em}
+.mc-warning-icon{color:#d99a37}
+:is(#appView,#panelBody,#mycoLexOverlay,.observationBox,.spotCard) input[type=checkbox]{accent-color:#34835c}
+:is(#appView,#panelBody,#mycoLexOverlay,.observationBox,.spotCard) :is(button,input,select,textarea):focus-visible{outline:2px solid var(--fg-link);outline-offset:3px}
+:is(#appView,#panelBody) input[type=file]{max-width:100%;min-width:0}
+#appView textarea{min-height:6em;resize:vertical}
+</style><style id="forest-glass-v8">
+/* Restrained glass highlights; preserve semantic warning colors and terrain mode. */
+html:not([data-mc-terrain]) :is(#appView,#panelBody,#mycoLexOverlay,.observationBox,.spotCard) button:not(:disabled){
+background-image:linear-gradient(155deg,#ffffff32 0%,#ffffff0c 35%,transparent 60%,#ffffff12 100%);
+box-shadow:inset 0 1px 2px #ffffff65,inset 0 -1px 2px #ffffff24,0 3px 9px #10221926;
+border:1px solid var(--fg-border);
+}
+html:not([data-mc-terrain]) :is(#appView,#mycoLexOverlay) .card{
+box-shadow:inset 0 1px 2px #ffffff65,inset 0 -1px 2px #ffffff20,0 5px 16px #10221924!important;
+}
+.mc-ui-icon svg{overflow:visible}
+.mycoFoodBadge .mc-ui-icon{color:inherit}
+#appView a[href^="tel:"],#appView a[href^="mailto:"]{overflow-wrap:anywhere}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+html:not([data-mc-terrain]) :is(#appView,#panelBody,#mycoLexOverlay,.observationBox,.spotCard) button{background-image:none;box-shadow:none}
+}
+</style><style id="forest-glass-v9">
+/* Final hierarchy: floating liquid, soft controls, quiet reading surfaces. */
+html:not([data-mc-terrain]) #appNav{background:linear-gradient(155deg,#ffffff24,transparent 38%,#ffffff0d),rgba(241,250,242,.48)!important;backdrop-filter:blur(19px) saturate(155%);-webkit-backdrop-filter:blur(19px) saturate(155%);box-shadow:inset 0 1px 2px #ffffff90,inset 0 -1px 2px #ffffff35,0 5px 18px #10221938!important}
+html:not([data-mc-terrain]) #appNav button.active{background:linear-gradient(155deg,#ffffff30,transparent 65%),rgba(112,172,132,.35)!important;box-shadow:inset 0 1px 1px #ffffff50}
+@media(prefers-color-scheme:dark){html:not([data-mc-terrain]) #appNav{background:linear-gradient(155deg,#ffffff24,transparent 38%,#ffffff0d),rgba(15,34,24,.67)!important}html:not([data-mc-terrain]) #appNav button{color:#fff!important;text-shadow:0 1px 3px #102219}}
+html:not([data-mc-terrain]) :is(#appView,#mycoLexOverlay) .card{box-shadow:inset 0 1px 1px #ffffff40,0 3px 12px #10221920!important}
+html:not([data-mc-terrain]) :is(#appView,#panelBody,#mycoLexOverlay,.observationBox,.spotCard) button:not(:disabled){box-shadow:inset 0 1px 1px #ffffff50,inset 0 -1px 1px #ffffff18,0 2px 6px #10221920}
+
+#appView :is(#speciesPrev,#speciesNext){min-width:44px;min-height:44px}
+#appView input[type=checkbox]{color-scheme:light;accent-color:#34835c}
+#appView summary{list-style:none}
+#appView summary::-webkit-details-marker{display:none}
+#appView summary:before{content:"";display:inline-block;width:.55em;height:.55em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin:0 .65em .12em .12em}
+#appView details[open]>summary:before{transform:rotate(45deg);margin-bottom:.24em}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){html:not([data-mc-terrain]) #appNav{background:#fffefa!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html:not([data-mc-terrain]) #appNav button{color:#173b2b!important;text-shadow:none!important}}
+</style>
+<style id="forest-glass-v10">
+html body #appView :is(#speciesPrev,#speciesNext){background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;appearance:none!important;-webkit-appearance:none!important;background-image:none!important;border:0!important;box-shadow:none!important;color:white!important;width:44px!important;height:44px!important;display:grid;place-items:center;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 2px #000)}
+#appView :is(#speciesPrev,#speciesNext) svg{width:26px;height:26px}
+.panel:not(.collapsed){display:flex;flex-direction:column;overflow:hidden}
+.panel:not(.collapsed) .panelHead{flex:0 0 auto;position:relative;background:var(--mc-surface);z-index:3}
+.panel:not(.collapsed) #panelBody{overflow:auto;min-height:0;overscroll-behavior:contain}
+#togglePanel,#closeSpot{border:1px solid var(--fg-border)!important;border-radius:15px!important;background:var(--mc-soft)!important;box-shadow:var(--fg-shadow)!important;color:var(--mc-ink)!important;min-width:44px;min-height:44px;text-shadow:none!important}
+#closeSpot{position:sticky;top:0;z-index:2}
+#closeSpot svg{width:20px;height:20px;vertical-align:middle}
+body:has(#spotCard:not([hidden])) #panel{visibility:hidden;pointer-events:none}
+@media(max-width:600px){.panel:not(.collapsed){max-height:62dvh}.panel:not(.collapsed).mc-expanded{max-height:calc(100dvh - var(--mc-nav-height) - var(--mc-safe-bottom) - var(--mc-safe-top) - 40px)}.panel:not(.collapsed) .panelHead{touch-action:pan-x}.panel:not(.collapsed) .panelHead:before{pointer-events:none}}
+</style><style id="forest-glass-observation-close">
+#observationForm .mc-observation-toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:center;min-height:48px;margin:-8px 0 8px;isolation:isolate}
+#observationForm .mc-observation-grip{width:80px;height:44px;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.mc-observation-grip::before{content:"";width:34px;height:5px;border-radius:8px;background:#a9c5b6}
+#observationForm #closeObservation{position:absolute;right:0;top:0;width:44px;height:44px;padding:0;margin:0;display:grid;place-items:center;border-radius:16px;background:rgba(48,77,62,.94);color:white;box-shadow:inset 0 1px 2px #ffffff55,0 2px 8px #0003}
+#closeObservation svg{width:23px;height:23px}
+#observationForm.mc-closing{transition:transform 180ms ease,opacity 180ms ease;transform:translateY(100%);opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#observationForm.mc-closing{transition:none}}
+</style></head><body><div id="map"></div><div class="panel" id="panel"><div class="panelHead"><h1><span class="mc-brand-logo" aria-hidden="true"><img src="./mycomap-icon-192.png" alt="" width="32" height="32"></span> MycoMap Beta</h1><button id="togglePanel" aria-expanded="true" aria-controls="panelBody">− Réduire</button></div><div id="panelBody"><p>Prospection autour de Blain · carte satellite, cadastre et observations privées</p><div id="status" class="status small">Chargement de la carte…</div><button id="mcTerrain" class="secondary" type="button" aria-pressed="false">☀ Mode terrain</button>
 <label>Fond de carte <select id="base"><option value="sat">Satellite IGN</option><option value="osm">Routes OpenStreetMap</option></select></label>
-<label><input type="checkbox" id="placeLabels" checked> 🏘️ Noms des villes, villages et lieux-dits</label><label><input type="checkbox" id="cad"> Afficher le cadastre (zoom rapproché)</label>
+<label><input type="checkbox" id="placeLabels" checked> 🏘️ Noms des forêts, communes et lieux-dits</label><label><input type="checkbox" id="cad"> Afficher le cadastre (zoom rapproché)</label>
 <label><input type="checkbox" id="soilph"> 🧪 pH des sols estimé (SoilGrids)</label><details style="margin:5px 0"><summary style="cursor:pointer">🪨 Comprendre les sols</summary><div class="small">Couche SoilGrids : pH estimé à 0–5 cm, résolution d’environ 250 m. Les valeurs sont des prédictions, pas des mesures à la parcelle. La géologie BRGM et les données GIS Sol serviront à compléter l’analyse. Une couleur de pH ne signifie pas automatiquement une zone favorable aux champignons.</div><a target="_blank" rel="noopener noreferrer" href="https://www.gissol.fr/donnees">Données GIS Sol ↗</a></details><div style="border:1px solid #b8cdbd;padding:9px;border-radius:10px;margin:8px 0;background:#f5faf5"><b>🪨 Truffes · analyse écologique</b>
 <label><input type="checkbox" id="geoTruffle"> Carte géologique BRGM (référence)</label>
 <label><input type="checkbox" id="limestoneOverlay"> ⚪ Zones carbonatées (44)</label><label>Opacité <input type="range" id="limestoneOpacity" min="15" max="85" value="45" style="width:140px;vertical-align:middle"> <span id="limestoneOpacityValue">45 %</span></label><div class="small" id="limestoneStatus">Calcaire BRGM : chargement à la première activation. Blanc plein = calcaire dominant ; pointillé = formation mixte. Données géologiques 1/50 000, pas une analyse chimique du sol.</div>
@@ -19,8 +376,8 @@
 <div class="small">Pour ajouter un repère : appuie sur « Ajouter », puis touche la carte. Les données restent dans ce navigateur.</div>
 <hr><h3 style="margin:9px 0 4px">🌦️ Potentiel de pousse</h3><label>Champignon <select id="species"><option value="cepe">Cèpe (groupe)</option><option value="girolle">Girolle</option><option value="trompette">Trompette de la mort</option><option value="pied">Pied-de-mouton</option><option value="chanterelle">Chanterelle en tube</option><option value="coulemelle">Coulemelle</option></select></label><button id="weather" class="secondary">🌧️ Actualiser la météo</button><div id="forecast" class="small status">Météo non chargée. Indice indicatif, pas une prédiction de récolte.</div><div class="small" id="habitat"></div><hr><button id="export" class="secondary">Exporter mes repères</button><label class="small">Importer une sauvegarde <input id="import" type="file" accept=".json,application/json"></label>
 <div class="small" id="count"></div><div class="small">⚠️ Les limites cadastrales ne prouvent ni la propriété publique ni le droit de cueillette. Les secteurs proposés sont indicatifs, pas des stations confirmées.</div>
-</div></div><div id="spotCard" class="spotCard" hidden><button id="closeSpot" class="secondary" style="float:right">✕</button><h3>🌳 Analyse du lieu</h3><div class="small" id="spotCoords"></div><label>Peuplement observé <select id="spotHabitat"><option value="unknown">Inconnu / à vérifier</option><option value="oak">Chênes</option><option value="beech">Hêtres</option><option value="chestnut">Châtaigniers</option><option value="pine">Pins (Pinus)</option><option value="conifer">Autres conifères / indéterminés</option><option value="broadleaf">Feuillus indéterminés</option><option value="birch">Bouleaux</option><option value="mixed">Boisement mixte</option><option value="open">Clairière / lisière</option></select></label><div class="small"><span id="vectorStatus">Recherche automatique des attributs IGN…</span></div><div id="spotResult" class="status small" style="margin-top:7px">Calcul en cours…</div></div><button id="gpsFab" class="gpsFab" title="Me localiser" aria-label="Me localiser">⌖</button><div id="observationModal" class="observationModal" hidden><form id="observationForm" class="observationBox"><h3 style="margin:0 0 8px">➕ Ajouter une découverte</h3><div id="observationCoords" class="small"></div><label>Espèce trouvée<select id="observationSpecies"><option value="Cèpe">Cèpe</option><option value="Girolle">Girolle</option><option value="Trompette de la mort">Trompette de la mort</option><option value="Pied-de-mouton">Pied-de-mouton</option><option value="Chanterelle en tube">Chanterelle en tube</option><option value="Coulemelle">Coulemelle</option><option value="À identifier">À identifier</option><option value="Autre">Autre espèce…</option></select></label><label id="otherSpeciesLabel" hidden>Nom de l'espèce<input id="otherSpecies" type="text" maxlength="120" placeholder="Nom français ou latin"></label><fieldset style="border:1px solid #d4dfd5;border-radius:10px;margin:8px 0;padding:10px"><legend>🌳 Arbres observés à proximité (facultatif)</legend><div class="small" style="margin-bottom:7px">Coche uniquement ceux que tu reconnais. Plusieurs choix possibles.</div><div id="observationTrees" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Chêne" style="width:auto;margin:0"> Chêne</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Hêtre" style="width:auto;margin:0"> Hêtre</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Bouleau" style="width:auto;margin:0"> Bouleau</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Châtaignier" style="width:auto;margin:0"> Châtaignier</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Pin" style="width:auto;margin:0"> Pin</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Sapin" style="width:auto;margin:0"> Sapin</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Épicéa" style="width:auto;margin:0"> Épicéa</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Charme" style="width:auto;margin:0"> Charme</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Érable" style="width:auto;margin:0"> Érable</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Autre" style="width:auto;margin:0"> Autre</label></div><label style="display:block;margin-top:8px">Certitude<select id="observationTreeConfidence"><option value="certain">Je reconnais ces arbres</option><option value="incertain">Je ne suis pas certain</option></select></label></fieldset><label>🌿 Milieu (facultatif)<select id="observationHabitat"><option value="">Non renseigné</option><option>Sous-bois</option><option>Lisière</option><option>Clairière</option><option>Prairie</option><option>Bois mort</option><option>Autre</option></select></label><label>💧 État du sol (facultatif)<select id="observationMoisture"><option value="">Non renseigné</option><option>Sec</option><option>Frais</option><option>Humide</option><option>Détrempé</option></select></label><label>Notes complémentaires<textarea id="observationNote" rows="3" maxlength="1000"></textarea></label><button type="submit">💾 Enregistrer</button><button type="button" id="cancelObservation" class="secondary">Annuler</button><p class="small">Enregistrement sur cet appareil, même sans réseau si la page est déjà ouverte. Pense à exporter tes repères.</p></form></div><div class="bottom">Sources cartographiques : IGN / Géoplateforme, OpenStreetMap · Photos aériennes et cadastre © ayants droit respectifs</div>
-<section id="appView" hidden aria-live="polite"></section><nav id="appNav" aria-label="Navigation principale"><button data-page="carte" class="active"><b>🗺️</b>Carte</button><button data-page="coins"><b>📍</b>Mes coins</button><button data-page="champignons"><b>🍄</b>Champignons</button><button data-page="identifier"><b>📷</b>Identifier</button><button data-page="mycologues"><b>🔬</b>Mycologues</button><button data-page="aidez"><b>🤝</b>Aidez-nous</button><button data-page="plus"><b>☰</b>Plus</button></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</div></div><div id="spotCard" class="spotCard" hidden><button id="closeSpot" class="secondary" style="float:right">✕</button><h3>🌳 Analyse du lieu</h3><div class="small" id="spotCoords"></div><label>Peuplement observé <select id="spotHabitat"><option value="unknown">Inconnu / à vérifier</option><option value="oak">Chênes</option><option value="beech">Hêtres</option><option value="chestnut">Châtaigniers</option><option value="pine">Pins (Pinus)</option><option value="conifer">Autres conifères / indéterminés</option><option value="broadleaf">Feuillus indéterminés</option><option value="birch">Bouleaux</option><option value="mixed">Boisement mixte</option><option value="open">Clairière / lisière</option></select></label><div class="small"><span id="vectorStatus">Recherche automatique des attributs IGN…</span></div><div id="spotResult" class="status small" style="margin-top:7px">Calcul en cours…</div></div><button id="gpsFab" class="gpsFab" title="Me localiser" aria-label="Me localiser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8z"/></svg></button><div id="observationModal" class="observationModal" hidden><form id="observationForm" class="observationBox" role="dialog" aria-modal="true" aria-label="Ajouter une découverte"><div class="mc-observation-toolbar"><div id="observationGrip" class="mc-observation-grip" aria-hidden="true"></div><button type="button" id="closeObservation" class="secondary" aria-label="Fermer la découverte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><h3 style="margin:0 0 8px">➕ Ajouter une découverte</h3><div id="observationCoords" class="small"></div><label>Espèce trouvée<select id="observationSpecies"><option value="Cèpe">Cèpe</option><option value="Girolle">Girolle</option><option value="Trompette de la mort">Trompette de la mort</option><option value="Pied-de-mouton">Pied-de-mouton</option><option value="Chanterelle en tube">Chanterelle en tube</option><option value="Coulemelle">Coulemelle</option><option value="À identifier">À identifier</option><option value="Autre">Autre espèce…</option></select></label><label id="otherSpeciesLabel" hidden>Nom de l'espèce<input id="otherSpecies" type="text" maxlength="120" placeholder="Nom français ou latin"></label><fieldset style="border:1px solid #d4dfd5;border-radius:10px;margin:8px 0;padding:10px"><legend>🌳 Arbres observés à proximité (facultatif)</legend><div class="small" style="margin-bottom:7px">Coche uniquement ceux que tu reconnais. Plusieurs choix possibles.</div><div id="observationTrees" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Chêne" style="width:auto;margin:0"> Chêne</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Hêtre" style="width:auto;margin:0"> Hêtre</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Bouleau" style="width:auto;margin:0"> Bouleau</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Châtaignier" style="width:auto;margin:0"> Châtaignier</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Pin" style="width:auto;margin:0"> Pin</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Sapin" style="width:auto;margin:0"> Sapin</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Épicéa" style="width:auto;margin:0"> Épicéa</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Charme" style="width:auto;margin:0"> Charme</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Érable" style="width:auto;margin:0"> Érable</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" value="Autre" style="width:auto;margin:0"> Autre</label></div><label style="display:block;margin-top:8px">Certitude<select id="observationTreeConfidence"><option value="certain">Je reconnais ces arbres</option><option value="incertain">Je ne suis pas certain</option></select></label></fieldset><label>🌿 Milieu (facultatif)<select id="observationHabitat"><option value="">Non renseigné</option><option>Sous-bois</option><option>Lisière</option><option>Clairière</option><option>Prairie</option><option>Bois mort</option><option>Autre</option></select></label><label>💧 État du sol (facultatif)<select id="observationMoisture"><option value="">Non renseigné</option><option>Sec</option><option>Frais</option><option>Humide</option><option>Détrempé</option></select></label><label>Notes complémentaires<textarea id="observationNote" rows="3" maxlength="1000"></textarea></label><button type="submit">💾 Enregistrer</button><button type="button" id="cancelObservation" class="secondary">Annuler</button><p class="small">Enregistrement sur cet appareil, même sans réseau si la page est déjà ouverte. Pense à exporter tes repères.</p></form></div><div class="bottom">Sources cartographiques : IGN / Géoplateforme, OpenStreetMap · Photos aériennes et cadastre © ayants droit respectifs</div>
+<section id="appView" hidden aria-live="polite"></section><nav id="appNav" aria-label="Navigation principale"><button data-page="carte" class="active"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg></b>Carte</button><button data-page="coins" aria-label="Mes coins"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></b><span class="mc-nav-full">Mes coins</span><span class="mc-nav-compact" aria-hidden="true">Coins</span></button><button data-page="champignons" aria-label="Champignons"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0c0 2-18 2-18 0Zm7 2-1 6c0 2 6 2 6 0l-1-6M8 8h.01M15 7h.01"/></svg></b>Espèces</button><button data-page="identifier" aria-label="Identifier"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></b><span class="mc-nav-full">Identifier</span><span class="mc-nav-compact" aria-hidden="true">Photo</span></button><button data-page="mycologues" aria-label="Mycologues"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 3 4 2-4 8-4-2zM8 12l-2 4m8-9 2 1m-2 4a5 5 0 0 1 1 9M4 21h16M4 17h8"/></svg></b>Experts</button><button data-page="aidez" aria-label="Aidez-nous"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 4 12C-1 6 7 2 12 8c5-6 13-2 8 4z"/></svg></b>Aider</button><button data-page="plus"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></b>Plus</button></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
 const status=document.getElementById('status');if(!window.L){status.textContent='La bibliothèque de carte ne s’est pas chargée. Ouvre cette page dans Safari avec Internet.';return}
@@ -28,13 +385,15 @@ const panel=document.getElementById('panel'),toggle=document.getElementById('tog
 const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'});
 function ign(layer,format){return L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+layer+'&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT='+encodeURIComponent(format),{maxZoom:19,attribution:'© IGN Géoplateforme',crossOrigin:true})}
 map.createPane('placeNames');map.getPane('placeNames').style.zIndex='650';map.getPane('placeNames').style.pointerEvents='none';
-const placeLabels=L.layerGroup().addTo(map);const centerPlace=L.control({position:'topright'});centerPlace.onAdd=()=>{const d=L.DomUtil.create('div');d.id='centerPlaceName';d.style.cssText='background:#fffffff0;padding:7px 10px;border-radius:9px;font-weight:700;box-shadow:0 2px 8px #0003;max-width:180px;margin-top:75px;font-size:13px';d.textContent='📍 Recherche de commune…';return d};centerPlace.addTo(map);let reverseTimer=null,reverseId=0;function updateCenterPlace(){clearTimeout(reverseTimer);const id=++reverseId;reverseTimer=setTimeout(async()=>{const c=map.getCenter(),el=document.getElementById('centerPlaceName');if(!navigator.onLine){el.textContent='📍 Commune hors ligne';return}el.textContent='📍 Recherche…';try{const u='https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+c.lat.toFixed(5)+'&lon='+c.lng.toFixed(5)+'&zoom=10&addressdetails=1&accept-language=fr';const res=await fetch(u,{headers:{'Accept':'application/json'},signal:AbortSignal.timeout(8500)});if(!res.ok)throw Error('HTTP '+res.status);const j=await res.json();if(id!==reverseId)return;const ad=j.address||{};const name=ad.city||ad.town||ad.village||ad.municipality||ad.city_district||ad.county||j.name;el.textContent=name?'📍 '+name:'📍 Nom non disponible'}catch(e){if(id===reverseId)el.textContent='📍 Commune indisponible'}},1200)}
-map.on('moveend',updateCenterPlace);updateCenterPlace();let placeRequest=0,placeTimer=null;const communeCache=new Map();let communeDept=null;let hamletCache=new Map();
-async function communeNames(c){const q=new URLSearchParams({lat:c.lat.toFixed(5),lon:c.lng.toFixed(5),fields:'nom,code,codeDepartement',format:'json',geometry:'centre'});const r=await fetch('https://geo.api.gouv.fr/communes?'+q,{signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error('Communes '+r.status);const list=await r.json();if(!list.length)throw Error('Hors couverture');const dept=list[0].codeDepartement||list[0].code.slice(0,2);if(!communeCache.has(dept)){const url='https://geo.api.gouv.fr/departements/'+encodeURIComponent(dept)+'/communes?fields=nom,code,centre&format=json&geometry=centre';const rr=await fetch(url,{signal:AbortSignal.timeout(11000)});if(!rr.ok)throw Error('Département '+rr.status);communeCache.set(dept,await rr.json())}communeDept=dept;return communeCache.get(dept)}
-function drawPlaceLabel(lat,lng,name,kind){const size=kind==='commune'?14:11;const el=document.createElement('span');el.textContent=name;el.style.cssText='display:inline-block;white-space:nowrap;font-weight:700;font-size:'+size+'px;color:#1a2921;text-shadow:-2px -2px 2px white,2px -2px 2px white,-2px 2px 2px white,2px 2px 2px white,0 0 5px white;transform:translate(-50%,-50%)';const icon=L.divIcon({className:'',html:el.outerHTML,iconSize:[1,1]});L.marker([lat,lng],{icon,interactive:false}).addTo(placeLabels)}
-async function nearbyHamlets(bounds,z,id){if(z<13)return;const key=[Math.round(bounds.getCenter().lat*10)/10,Math.round(bounds.getCenter().lng*10)/10,z>=15?15:13].join(':');let data=hamletCache.get(key);if(!data){try{const box=[bounds.getSouth(),bounds.getWest(),bounds.getNorth(),bounds.getEast()].map(x=>x.toFixed(4)).join(',');const query='[out:json][timeout:10];node["place"~"^(hamlet|locality|isolated_dwelling|village)$"]["name"]('+box+');out 100;';const url='https://overpass.kumi.systems/api/interpreter?data='+encodeURIComponent(query);const r=await fetch(url,{signal:AbortSignal.timeout(12000)});if(!r.ok)return;data=(await r.json()).elements||[];hamletCache.set(key,data);if(hamletCache.size>8)hamletCache.delete(hamletCache.keys().next().value)}catch(e){return}}if(id!==placeRequest)return;for(const f of data){if(!f.tags?.name||!bounds.contains([f.lat,f.lon]))continue;drawPlaceLabel(f.lat,f.lon,f.tags.name,'hamlet')}}
-function loadPlaceNames(){clearTimeout(placeTimer);const id=++placeRequest;if(!document.getElementById('placeLabels').checked)return;placeTimer=setTimeout(async()=>{const z=map.getZoom(),bounds=map.getBounds(),c=map.getCenter();placeLabels.clearLayers();if(z<8)return;try{const communes=await communeNames(c);if(id!==placeRequest)return;let shown=0;for(const f of communes){const coord=f.centre?.coordinates;if(!coord)continue;const [lng,lat]=coord;if(!bounds.pad(.12).contains([lat,lng]))continue;drawPlaceLabel(lat,lng,f.nom,'commune');shown++}if(!shown){const name=(await fetch('https://geo.api.gouv.fr/communes?lat='+c.lat+'&lon='+c.lng+'&fields=nom&format=json').then(r=>r.json()))[0]?.nom;if(name&&id===placeRequest)drawPlaceLabel(c.lat,c.lng,name,'commune')}if(id===placeRequest)nearbyHamlets(bounds,z,id)}catch(e){if(id===placeRequest){status.textContent='Étiquettes des communes indisponibles actuellement ('+e.message+').';nearbyHamlets(bounds,z,id)}}},550)}
-map.on('moveend zoomend',loadPlaceNames);document.getElementById('placeLabels').onchange=e=>{if(e.target.checked){placeLabels.addTo(map);loadPlaceNames()}else{++placeRequest;placeLabels.clearLayers();map.removeLayer(placeLabels)}};loadPlaceNames();
+const placeLabels=L.layerGroup().addTo(map);const centerPlace=L.control({position:'topright'});centerPlace.onAdd=()=>{const d=L.DomUtil.create('div');d.id='centerPlaceName';d.style.cssText='background:#fffffff0;padding:7px 10px;border-radius:9px;font-weight:700;box-shadow:0 2px 8px #0003;max-width:180px;margin-top:75px;font-size:13px';d.textContent='Recherche de commune…';return d};centerPlace.addTo(map);let reverseTimer=null,reverseId=0;function updateCenterPlace(){clearTimeout(reverseTimer);const id=++reverseId;reverseTimer=setTimeout(async()=>{const c=map.getCenter(),el=document.getElementById('centerPlaceName');if(!navigator.onLine){el.textContent='Commune hors ligne';return}el.textContent='Recherche…';try{const u='https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+c.lat.toFixed(5)+'&lon='+c.lng.toFixed(5)+'&zoom=10&addressdetails=1&accept-language=fr';const res=await fetch(u,{headers:{'Accept':'application/json'},signal:AbortSignal.timeout(8500)});if(!res.ok)throw Error('HTTP '+res.status);const j=await res.json();if(id!==reverseId)return;const ad=j.address||{};const name=ad.city||ad.town||ad.village||ad.municipality||ad.city_district||ad.county||j.name;el.textContent=name?''+name:'Nom non disponible'}catch(e){if(id===reverseId)el.textContent='Commune indisponible'}},1200)}
+map.on('moveend',updateCenterPlace);updateCenterPlace();let placeRequest=0,placeTimer=null;const communeCache=new Map(),namedAreaCache=new Map();let placeAbort=null;
+async function communeNames(c,signal){const q=new URLSearchParams({lat:c.lat.toFixed(5),lon:c.lng.toFixed(5),fields:'nom,code,codeDepartement',format:'json',geometry:'centre'});const r=await fetch('https://geo.api.gouv.fr/communes?'+q,{signal});if(!r.ok)throw Error('Communes '+r.status);const list=await r.json();if(!list.length)return [];const dept=list[0].codeDepartement||list[0].code.slice(0,2);if(!communeCache.has(dept)){const rr=await fetch('https://geo.api.gouv.fr/departements/'+encodeURIComponent(dept)+'/communes?fields=nom,code,centre,population&format=json&geometry=centre',{signal});if(!rr.ok)throw Error('Département '+rr.status);communeCache.set(dept,await rr.json())}return communeCache.get(dept)}
+function labelSize(kind,z){return kind==='forest'?14:kind==='commune'?(z<11?13:12):11}
+function selectPlaceLabels(items,z,project,viewport){const occupied=[],selected=[],seen=new Set();const cap=z<10?12:z<12?22:z<14?40:65;for(const f of items.slice().sort((a,b)=>b.priority-a.priority||a.name.localeCompare(b.name))){const p=project(f),size=labelSize(f.kind,z),w=Math.max(24,f.name.length*size*.64)+16,h=size+12;const box={l:p.x-w/2,r:p.x+w/2,t:p.y-h/2,b:p.y+h/2};const key=f.kind+':'+f.name.toLocaleLowerCase();if(seen.has(key)||box.l<4||box.t<4||box.r>viewport.x-4||box.b>viewport.y-4||occupied.some(o=>box.l<o.r&&box.r>o.l&&box.t<o.b&&box.b>o.t))continue;seen.add(key);occupied.push(box);selected.push(f);if(selected.length>=cap)break}return selected}
+function drawPlaceLabel(f,z){const el=document.createElement('span');el.textContent=f.name;el.style.cssText='display:inline-block;white-space:nowrap;font-weight:700;font-size:'+labelSize(f.kind,z)+'px;color:'+(f.kind==='forest'?'#d5f4c7':'#fff')+';text-shadow:-1px -1px 2px #14271d,1px -1px 2px #14271d,-1px 1px 2px #14271d,1px 1px 2px #14271d,0 0 4px #14271d;transform:translate(-50%,-50%)';const icon=L.divIcon({className:'',html:el.outerHTML,iconSize:[1,1]});L.marker([f.lat,f.lng],{icon,interactive:false,pane:'placeNames',keyboard:false}).addTo(placeLabels)}
+async function namedAreas(bounds,z,signal){if(z<8||bounds.getNorth()-bounds.getSouth()>1.5||bounds.getEast()-bounds.getWest()>2.5)return [];const box=[Math.floor(bounds.getSouth()*10)/10,Math.floor(bounds.getWest()*10)/10,Math.ceil(bounds.getNorth()*10)/10,Math.ceil(bounds.getEast()*10)/10].join(',');const key=box+':'+(z>=13);if(namedAreaCache.has(key))return namedAreaCache.get(key);const query='[out:json][timeout:12];(nwr["landuse"="forest"]["name"]('+box+');nwr["natural"="wood"]["name"]('+box+');nwr["boundary"="forest"]["name"]('+box+');'+(z>=13?'node["place"~"^(hamlet|locality|isolated_dwelling|village)$"]["name"]('+box+');':'')+');out center 300;';const r=await fetch('https://overpass.kumi.systems/api/interpreter?data='+encodeURIComponent(query),{signal});if(!r.ok)throw Error('Étiquettes OSM');const data=(await r.json()).elements||[];const items=data.map(f=>{const forest=f.tags?.landuse==='forest'||f.tags?.natural==='wood'||f.tags?.boundary==='forest',name=f.tags?.name||'',lat=f.lat??f.center?.lat,lng=f.lon??f.center?.lon;const major=/forêt|forest|massif/i.test(name);return {name,lat,lng,kind:forest?'forest':'hamlet',priority:forest?(major?100:75):10,major}}).filter(f=>f.name&&Number.isFinite(f.lat)&&Number.isFinite(f.lng));namedAreaCache.set(key,items);if(namedAreaCache.size>12)namedAreaCache.delete(namedAreaCache.keys().next().value);return items}
+function loadPlaceNames(){clearTimeout(placeTimer);placeAbort?.abort();const id=++placeRequest;if(!document.getElementById('placeLabels').checked)return;placeTimer=setTimeout(async()=>{const z=map.getZoom(),bounds=map.getBounds(),c=map.getCenter();placeLabels.clearLayers();if(z<8)return;const controller=new AbortController();placeAbort=controller;const timeout=setTimeout(()=>controller.abort(),15000);let communes=[],areas=[{name:"Forêt du Gâvre",lat:47.53,lng:-1.79,kind:"forest",priority:120,major:true}];const render=()=>{if(id!==placeRequest)return;const min=z<9?50000:z<10?20000:z<11?5000:z<12?2000:z<13?500:0;const items=communes.filter(f=>Number(f.population||0)>=min&&f.centre?.coordinates).map(f=>({name:f.nom,lat:f.centre.coordinates[1],lng:f.centre.coordinates[0],kind:'commune',priority:35+Math.min(30,Math.log10(Math.max(1,f.population||1))*5)})).concat(areas.filter(f=>z>=11||f.major));placeLabels.clearLayers();for(const f of selectPlaceLabels(items.filter(f=>bounds.contains([f.lat,f.lng])),z,f=>map.latLngToContainerPoint([f.lat,f.lng]),map.getSize()))drawPlaceLabel(f,z)};render();await Promise.allSettled([communeNames(c,controller.signal).then(x=>{communes=x;render()}),namedAreas(bounds,z,controller.signal).then(x=>{areas=areas.concat(x.filter(f=>!(/gâvre|gavre/i.test(f.name)&&f.kind==="forest")));render()})]);clearTimeout(timeout)},700)}
+map.on('moveend zoomend',loadPlaceNames);document.getElementById('placeLabels').onchange=e=>{if(e.target.checked){placeLabels.addTo(map);loadPlaceNames()}else{++placeRequest;clearTimeout(placeTimer);placeAbort?.abort();placeLabels.clearLayers();map.removeLayer(placeLabels)}};loadPlaceNames();
 // Offline packs contain licensed XYZ tiles as data URLs, without contacting providers.
 const offlineCacheName='mycomap-user-tiles-v1';
 const offlineLayer=L.tileLayer('./offline-tiles/{z}/{x}/{y}.png',{maxZoom:19,maxNativeZoom:16,attribution:'Pack local — attribution fournie par son auteur'});
@@ -137,9 +496,24 @@ function render(){pg.clearLayers();points.forEach((p,i)=>L.marker([p.lat,p.lng])
 function save(){try{localStorage.setItem('mycomap-observations-v1',JSON.stringify(points))}catch(e){alert('Stockage local indisponible : exporte tes données.');return false}render();return true}
 window.mycomapDelete=i=>{if(confirm('Supprimer ce repère ?')){points.splice(i,1);save()}};render();
 let adding=false,observationPosition=null;const observationModal=document.getElementById('observationModal'),observationForm=document.getElementById('observationForm'),observationSpecies=document.getElementById('observationSpecies');
-function openObservation(latlng){adding=false;observationPosition=latlng;observationSpecies.value=({cepe:'Cèpe',girolle:'Girolle',trompette:'Trompette de la mort',pied:'Pied-de-mouton',chanterelle:'Chanterelle en tube',coulemelle:'Coulemelle'})[species.value]||'À identifier';document.getElementById('observationNote').value='';document.querySelectorAll('#observationTrees input').forEach(x=>x.checked=false);document.getElementById('observationTreeConfidence').value='certain';document.getElementById('observationHabitat').value='';document.getElementById('observationMoisture').value='';document.getElementById('otherSpecies').value='';document.getElementById('observationCoords').textContent='📍 '+latlng.lat.toFixed(6)+', '+latlng.lng.toFixed(6);document.getElementById('otherSpeciesLabel').hidden=true;observationModal.hidden=false}
+function openObservation(latlng){adding=false;observationPosition=latlng;observationSpecies.value=({cepe:'Cèpe',girolle:'Girolle',trompette:'Trompette de la mort',pied:'Pied-de-mouton',chanterelle:'Chanterelle en tube',coulemelle:'Coulemelle'})[species.value]||'À identifier';document.getElementById('observationNote').value='';document.querySelectorAll('#observationTrees input').forEach(x=>x.checked=false);document.getElementById('observationTreeConfidence').value='certain';document.getElementById('observationHabitat').value='';document.getElementById('observationMoisture').value='';document.getElementById('otherSpecies').value='';document.getElementById('observationCoords').textContent='📍 '+latlng.lat.toFixed(6)+', '+latlng.lng.toFixed(6);document.getElementById('otherSpeciesLabel').hidden=true;observationModal.hidden=false;observationForm.scrollTop=0;observationBaseline=observationSnapshot()}
 observationSpecies.onchange=()=>{document.getElementById('otherSpeciesLabel').hidden=observationSpecies.value!=='Autre'};
-document.getElementById('cancelObservation').onclick=()=>observationModal.hidden=true;
+const observationSnapshot=()=>JSON.stringify([...observationForm.querySelectorAll('input,select,textarea')].map(el=>el.type==='checkbox'?el.checked:el.value));
+let observationBaseline='',observationClosing=false;
+function requestObservationClose(){
+ if(observationModal.hidden||observationClosing)return;
+ if(observationSnapshot()!==observationBaseline&&!confirm('Abandonner les modifications non enregistrées ?'))return;
+ observationClosing=true;observationForm.classList.add('mc-closing');
+ setTimeout(()=>{observationModal.hidden=true;observationForm.classList.remove('mc-closing');observationClosing=false},matchMedia('(prefers-reduced-motion: reduce)').matches?0:190);
+}
+document.getElementById('cancelObservation').onclick=requestObservationClose;
+document.getElementById('closeObservation').onclick=requestObservationClose;
+const observationGrip=document.getElementById('observationGrip');
+let observationDrag=null;
+observationGrip.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;observationDrag={id:e.pointerId,x:e.clientX,y:e.clientY};observationGrip.setPointerCapture(e.pointerId)});
+observationGrip.addEventListener('pointerup',e=>{const d=observationDrag;observationDrag=null;if(d&&d.id===e.pointerId&&e.clientY-d.y>65&&Math.abs(e.clientX-d.x)<60)requestObservationClose()});
+observationGrip.addEventListener('pointercancel',()=>observationDrag=null);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!observationModal.hidden){e.preventDefault();requestObservationClose()}});
 observationForm.onsubmit=e=>{e.preventDefault();if(!observationPosition)return;const name=observationSpecies.value==='Autre'?document.getElementById('otherSpecies').value.trim():observationSpecies.value;if(!name){alert('Indique le nom du champignon.');return}points.push({lat:observationPosition.lat,lng:observationPosition.lng,species:name,trees:[...document.querySelectorAll('#observationTrees input:checked')].map(x=>x.value),treeConfidence:document.getElementById('observationTreeConfidence').value,habitat:document.getElementById('observationHabitat').value,moisture:document.getElementById('observationMoisture').value,note:document.getElementById('observationNote').value.trim(),date:new Date().toISOString()});if(!save()){points.pop();return}observationModal.hidden=true;if(!appView.hidden&&document.querySelector('#appNav button.active')?.dataset.page==='coins')openPage('coins');status.textContent='🍄 Découverte enregistrée sur cet appareil.'};
 document.getElementById('add').onclick=()=>{adding=true;status.textContent='Touche maintenant la carte pour ajouter une découverte.'};
 map.on('contextmenu',e=>{openObservation(e.latlng)});
@@ -207,7 +581,7 @@ const rows=ecologicalProfiles.map(([name,latin,trees,months,min,max])=>{
 }).sort((a,b)=>b.value-a.value);
 html+='<br><br><b>🍄 Indice écologique par espèce</b><br>'+rows.map(r=>'<details><summary>'+safe(r.name)+' : '+(r.coverage>=60?r.value+'/100':'données insuffisantes')+' · couverture '+Math.round(r.coverage/120*100)+' %</summary>'+safe(r.note)+'<br>'+r.criteria.map(c=>safe(c[0])+': '+(c[2]===null?'inconnu':c[2]===1?'compatible':c[2]===.5?'intermédiaire':'hors profil indicatif')).join('<br>')+'</details>').join('');
 html+='<br><small>Indice heuristique non calibré, pas une probabilité. Poids expérimentaux : habitat 40, saison 20, température 20, pluie 20, pH 20 (sur 120). Pluie et température : seuils exploratoires, non validés par espèce. pH évalué pour six profils seulement. Texture, drainage, altitude, exposition et observations affichés séparément, sans pondération non documentée. Une valeur faible ne prouve pas une absence. Nouveaux profils : saison et habitat indicatifs, météo spécifique non renseignée. Les pleurotes nécessitent un substrat ligneux compatible ; un peuplement seul ne suffit pas. Les bolets ne sont pas tous comestibles.</small>';
-if(temp!==null||rain!==null)html+='<br>🌧️ '+(rain===null?'pluie inconnue':rain.toFixed(1)+' mm / 7 j')+' · 🌡️ '+(temp===null?'température inconnue':temp.toFixed(1)+' °C');
+if(temp!==null||rain!==null)html+='<br>🌧️ '+(rain===null?'pluie inconnue':rain.toFixed(1)+' mm / 7 j')+' · <span class="mc-ui-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0zM12 9v8"/></svg></span> '+(temp===null?'température inconnue':temp.toFixed(1)+' °C');
 const fmt=(v,u='')=>Number.isFinite(v)?v.toFixed(1)+u:'inconnu';
 html+='<br><br><b>Sol et terrain (estimations)</b><br>pH : '+fmt(spotSoil?.ph)+' · sable : '+fmt(spotSoil?.sand,' %')+' · limon : '+fmt(spotSoil?.silt,' %')+' · argile : '+fmt(spotSoil?.clay,' %');
 html+='<br>Altitude : '+fmt(spotTerrain?.elevation,' m')+' · pente : '+fmt(spotTerrain?.slope,'°')+' · exposition : '+(spotTerrain?.slope>=1?fmt(spotTerrain.aspect,'°'):'indéterminée')+' · creux relatif : '+fmt(spotTerrain?.depression,' m');
@@ -668,8 +1042,8 @@ if(page==='champignons'){
     (hero?'<img id="speciesHero" src="'+safe(hero.file.startsWith('https://')?hero.file:'./'+hero.file)+'" alt="'+safe(f[0])+'" style="width:100%;height:340px;object-fit:cover;display:block">':'<div style="height:340px"></div>')+
     '<div style="position:absolute;right:12px;top:12px;display:flex;flex-direction:column;align-items:flex-end;gap:5px;z-index:3">'+mycoCategoryBadge(f[1])+mycoPrecautionBadges(f[1])+'</div>'+ 
     '<div style="position:absolute;inset:auto 0 0;padding:64px 60px 18px;color:white;background:linear-gradient(transparent,rgba(0,0,0,.82));pointer-events:none"><strong style="font-size:23px">'+safe(f[0])+'</strong><br><i>'+safe(f[1])+'</i><br><small>'+ (current+1)+' / '+selected.length+'</small></div>'+
-    '<button type="button" id="speciesPrev" aria-label="Champignon précédent" style="position:absolute;left:9px;top:44%;border-radius:50%;width:43px;height:43px;background:#ffffffdf;color:#183b2a;font-size:25px;padding:0">‹</button>'+
-    '<button type="button" id="speciesNext" aria-label="Champignon suivant" style="position:absolute;right:9px;top:44%;border-radius:50%;width:43px;height:43px;background:#ffffffdf;color:#183b2a;font-size:25px;padding:0">›</button>'+
+    '<button type="button" id="speciesPrev" aria-label="Champignon précédent" style="position:absolute;left:9px;top:44%;border-radius:50%;width:43px;height:43px;background:transparent;color:white;font-size:25px;padding:0">‹</button>'+
+    '<button type="button" id="speciesNext" aria-label="Champignon suivant" style="position:absolute;right:9px;top:44%;border-radius:50%;width:43px;height:43px;background:transparent;color:white;font-size:25px;padding:0">›</button>'+
    '</div>'+
    '<button id="speciesToggle" type="button" aria-expanded="'+expanded+'" style="width:100%;border-radius:0;padding:15px;font-weight:700">'+(expanded?'▲ Refermer la fiche':'▼ Voir la fiche complète')+'</button>'+
    '<section id="speciesDetails" '+(expanded?'':'hidden')+' style="padding:16px">'+
@@ -825,5 +1199,68 @@ document.getElementById('packGeojson').onchange=async e=>{
 };
 packRemove.onclick=()=>{if(importedGeoLayer){map.removeLayer(importedGeoLayer);importedGeoLayer=null}packRemove.hidden=true;packInfo.textContent='Couche locale retirée.'};
 
+})();
+</script><script id="mycomap-presentation-v1">
+/* Presentation only; no storage, telemetry or network. */
+(() => {
+  const panel = document.getElementById('panel');
+  const toggle = document.getElementById('togglePanel');
+  const terrain = document.getElementById('mcTerrain');
+  const nav = document.getElementById('appNav');
+  if (matchMedia('(max-width: 600px)').matches && window.L && !panel.classList.contains('collapsed')) {
+    toggle.click(); // existing collapse handler and aria-expanded stay in sync
+  }
+  terrain.addEventListener('click', () => {
+    const enabled = document.documentElement.toggleAttribute('data-mc-terrain');
+    terrain.setAttribute('aria-pressed',String(enabled));
+    terrain.textContent = enabled ? '☀ Mode terrain activé' : '☀ Mode terrain';
+  });
+  const syncNav = () => {
+    nav.querySelectorAll('button[data-page]').forEach(button => {
+      if (button.classList.contains('active')) button.setAttribute('aria-current','page');
+      else button.removeAttribute('aria-current');
+    });
+  };
+  syncNav();
+  new MutationObserver(syncNav).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script><script id="forest-glass-icons-v8">
+(()=>{const paths=Object.assign({
+'📍':'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+'🍄':'<path d="M3 12a9 9 0 0 1 18 0c0 2-18 2-18 0Zm7 2-1 6c0 2 6 2 6 0l-1-6M8 8h.01M15 7h.01"/>',
+'🗺':'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/>',
+'📷':'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',
+'🔬':'<path d="m10 3 4 2-4 8-4-2zM8 12l-2 4m8-9 2 1m-2 4a5 5 0 0 1 1 9M4 21h16M4 17h8"/>',
+'🤝':'<path d="M12 20 4 12C-1 6 7 2 12 8c5-6 13-2 8 4z"/>',
+'📖':'<path d="M12 5v16M3 4c4-1 6 0 9 2 3-2 5-3 9-2v15c-4-1-6 0-9 2-3-2-5-3-9-2z"/>',
+'💾':'<path d="M4 3h13l4 4v14H3V3zM7 3v7h10V3M7 21v-7h10v7"/>',
+'🔒':'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+'➕':'<path d="M12 4v16M4 12h16"/>','🔎':'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
+'🌳':'<path d="M12 22v-8M12 3a5 5 0 0 0-5 5 4 4 0 0 0 0 8h10a4 4 0 0 0 0-8 5 5 0 0 0-5-5z"/>',
+'💬':'<path d="M3 4h18v13H9l-6 4zM7 10h.01M12 10h.01M17 10h.01"/>',
+'📦':'<path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',
+'☎':'<path d="M5 3h4l2 5-3 2c2 4 3 5 7 7l2-3 4 2v4C10 24 0 12 5 3z"/>',
+'✉':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
+'🪨':'<path d="m3 17 4-10 7-4 7 9-3 8H5z"/>','💧':'<path d="M12 3c-3 5-7 9-7 13a7 7 0 0 0 14 0c0-4-4-8-7-13z"/>',
+'☀':'<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>'
+},{"🏘":"<path d=\"m2 11 5-5 5 5m-8-1v10h6V10m2 1 5-7 5 7m-8-1v10h6V10\"/>","🧪":"<path d=\"M8 3h8m-6 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10\"/>","🌲":"<path d=\"m12 2-6 8h3l-5 7h16l-5-7h3zM12 17v5\"/>","⛰":"<path d=\"m2 20 8-15 5 8 3-5 4 12z\"/>","📐":"<path d=\"M3 3v18h18zM7 11v6h6z\"/>","🎨":"<path d=\"M12 3a9 9 0 1 0 0 18c3 0 1-4 4-4h2c5 0 4-14-6-14zM7 10h.01M11 7h.01M16 8h.01\"/>","🚗":"<path d=\"m4 10 2-6h12l2 6M3 10h18v9H3zM6 19v2m12-2v2M6 14h2m8 0h2\"/>","🧭":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m16 8-2 6-6 2 2-6z\"/>","✅":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m7 12 3 3 7-7\"/>","🗑":"<path d=\"M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7\"/>","🌦":"<path d=\"M4 15a4 4 0 0 1 2-8 5 5 0 0 1 9 3 3 3 0 0 1 1 6H4m4 3-1 2m6-2-1 2M18 3v2m3 1-2 2\"/>","🌧":"<path d=\"M5 15a4 4 0 0 1 0-8 6 6 0 0 1 11 2 3 3 0 1 1 2 6H5m2 3-1 3m6-3-1 3m6-3-1 3\"/>","🌿":"<path d=\"M4 21C5 10 13 3 21 3c0 11-7 17-15 15M5 19 16 8\"/>","🌡":"<path d=\"M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0zM12 9v8\"/>","🇫🇷":"<path d=\"M4 22V3h16v12H4M9 3v12m6-12v12\"/>","🧠":"<path d=\"M12 5c-4-5-10 0-8 5-4 4 0 10 5 9l3 2 3-2c5 1 9-5 5-9 2-5-4-10-8-5zM12 5v16M7 9l2 3m8-3-2 3\"/>","📲":"<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><path d=\"M12 6v9m-3-3 3 3 3-3M10 19h4\"/>","📚":"<path d=\"M3 3h5v18H3zM9 3h5v18H9zM15 4l4-1 4 17-4 1z\"/>","🌍":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4\" ry=\"9\"/><path d=\"M3 12h18\"/>","❔":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 8a3 3 0 1 1 4 3c-1 1-1 2-1 3m0 3h.01\"/>","🍴":"<path d=\"M5 3v7m3-7v7m3-7v7q0 3-3 3v9M18 3c-4 4-4 10 0 10h1v9M19 3v10\"/>","🤢":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 9h.01M16 9h.01m-8 7 2-2 2 2 2-2 2 2\"/>","☠":"<path d=\"M7 16a8 8 0 1 1 10 0v5H7zM10 21v-3m4 3v-3\"/><circle cx=\"9\" cy=\"10\" r=\"1\"/><circle cx=\"15\" cy=\"10\" r=\"1\"/>","📅":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 2v6m10-6v6M3 10h18\"/>","🚫":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m6 6 12 12\"/>","📴":"<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><path d=\"m3 3 18 18\"/>","⚠":"<path d=\"M12 3 2 21h20zM12 9v5m0 3h.01\"/>","⚪":"<circle cx=\"12\" cy=\"12\" r=\"7\"/>","⚫":"<circle cx=\"12\" cy=\"12\" r=\"7\" fill=\"currentColor\"/>","🟤":"<circle cx=\"12\" cy=\"12\" r=\"7\" fill=\"#94643e\"/>","🟢":"<circle cx=\"12\" cy=\"12\" r=\"7\" fill=\"#38945e\"/>","🟡":"<circle cx=\"12\" cy=\"12\" r=\"7\" fill=\"#e1b844\"/>","🌰":"<path d=\"M12 3c-2 4-8 5-8 11a8 8 0 0 0 16 0c0-6-6-7-8-11zM5 16h14\"/>","☰":"<path d=\"M4 6h16M4 12h16M4 18h16\"/>"});paths['🏔']=paths['⛰'];paths['🍽']=paths['🍴'];paths['📸']=paths['📷'];
+const roots=['appView','panelBody','spotCard','observationModal','mycoLexOverlay'];
+const selector='h2,h3,h4,button,summary,legend,label,b,a,p,div,span,.mycoFoodBadge';
+const keys=Object.keys(paths).sort((a,b)=>b.length-a.length);
+function decorate(root){if(!root)return;for(const el of root.querySelectorAll(selector)){if(el.closest('select,textarea,input,[contenteditable],svg,.mc-ui-icon')||el.closest('.leaflet-container'))continue;
+for(const n of [...el.childNodes]){if(n.nodeType!==3)continue;const t=n.textContent;const trimmed=t.trimStart();const key=keys.find(k=>trimmed.startsWith(k));if(!key)continue;
+const rest=trimmed.slice(key.length).replace(/^\uFE0F?\s*/,'');if(!rest.trim()&&!n.nextSibling&&!n.previousSibling)continue;if(keys.some(k=>rest.startsWith(k))) { /* compound icons handled on next observer pass */ }
+const span=document.createElement('span');span.className='mc-ui-icon';span.setAttribute('aria-hidden','true');if(!el.closest('.mycoFoodBadge')&&(key==='⚠'||key==='☠'||key==='🤢'))span.classList.add('mc-warning-icon');
+span.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+paths[key]+'</svg>';n.textContent=rest;el.insertBefore(span,n);
+}}}
+let pending=false;const run=()=>{pending=false;roots.forEach(id=>decorate(document.getElementById(id)))};const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(run)}};run();new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script><script id="forest-glass-finish-v10">
+(()=>{const panel=document.getElementById('panel'),head=panel.querySelector('.panelHead'),toggle=document.getElementById('togglePanel'),close=document.getElementById('closeSpot');
+const svg=p=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>';
+close.setAttribute('aria-label','Fermer l’analyse du lieu');close.innerHTML=svg('M6 6l12 12M18 6 6 18');
+const decorate=()=>{for(const [id,path] of [['speciesPrev','m15 5-7 7 7 7'],['speciesNext','m9 5 7 7-7 7']]){const b=document.getElementById(id);if(b&&!b.querySelector('svg'))b.innerHTML=svg(path)}};
+decorate();new MutationObserver(decorate).observe(document.getElementById('appView'),{childList:true,subtree:true});
+let start=null;head.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!e.target.closest('button')){start=e.clientY;head.setPointerCapture(e.pointerId)}});head.addEventListener('pointercancel',()=>start=null);head.addEventListener('pointerup',e=>{if(start===null)return;const dy=e.clientY-start;start=null;if(dy< -40){if(panel.classList.contains('collapsed'))toggle.click();panel.classList.add('mc-expanded')}else if(dy>40){if(panel.classList.contains('mc-expanded'))panel.classList.remove('mc-expanded');else if(!panel.classList.contains('collapsed'))toggle.click()}});toggle.addEventListener('click',()=>{if(panel.classList.contains('collapsed'))panel.classList.remove('mc-expanded')});
 })();
 </script></body></html>
